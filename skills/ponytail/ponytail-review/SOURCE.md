@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/DietrichGebert/ponytail
 - Path: `skills/ponytail-review`
-- Commit: `09c434ab73ca43761c5d8b0c5d341926c2fba710`
+- Commit: `ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10`

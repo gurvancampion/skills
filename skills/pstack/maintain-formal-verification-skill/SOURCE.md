@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/cursor/plugins
 - Path: `pstack/skills/maintain-formal-verification-skill`
-- Commit: `ae5650febf4320793844c12c4adaa937f417f8da`
+- Commit: `4d5593ed7f5d978ab643800443aad3d8c131d289`
