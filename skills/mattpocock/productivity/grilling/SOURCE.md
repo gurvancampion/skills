@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/mattpocock/skills
 - Path: `skills/productivity/grilling`
-- Commit: `59db609eb1e18aaf59b63284d0e52255aff0c63c`
+- Commit: `255351f0a1d3a3a1b6fcf87200c1110f5e8c5777`
