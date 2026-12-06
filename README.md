@@ -10,8 +10,8 @@ Skills are grouped by origin under `skills/`, keeping an upstream category folde
 skills/
 ├── gurvan/       # hand-written: create-pr, skill-authoring, journal, omarchy-windows-vm
 ├── mattpocock/   # 26 skills from mattpocock/skills, in its engineering/ and productivity/ folders
-├── pstack/       # blast-radius, create-verification-skill, maintain-verification-skill, create-formal-verification-skill,
-│                 # maintain-formal-verification-skill, statechart, unslop (cursor/plugins)
+├── pstack/       # blast-radius, correct, create-verification-skill, maintain-verification-skill,
+│                 # create-formal-verification-skill, maintain-formal-verification-skill, statechart, unslop (cursor/plugins)
 ├── context7/     # find-docs
 ├── ponytail/     # ponytail-review
 └── comfy-cli/    # comfy, comfy-custom-nodes, comfy-debug, comfy-director, comfy-relay
