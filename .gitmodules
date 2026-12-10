@@ -18,3 +18,7 @@
 	path = sources/comfy-cli
 	url = https://github.com/Comfy-Org/comfy-cli.git
 	shallow = true
+[submodule "sources/backnotprop-pstack"]
+	path = sources/backnotprop-pstack
+	url = https://github.com/backnotprop/pstack.git
+	shallow = true
