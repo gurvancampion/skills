@@ -4,11 +4,11 @@ Where agent tools keep their sessions. Check which exist on this machine (`ls`, 
 
 | Tool | Sessions | List recent |
 |---|---|---|
-| Claude Code | `~/.claude/projects/<cwd with / as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/` | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
+| Claude Code | `~/.claude/projects/<cwd with / and . as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/` | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
 | Cursor | `~/.cursor/projects/<workspace-slug>/agent-transcripts/`, as `<id>.jsonl`, `<id>/<id>.jsonl` or `<parent>/subagents/<child>.jsonl` | `ls -t` on those three globs |
 | Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` | `find ~/.codex/sessions -name '*.jsonl' -mtime -7` |
-| OpenCode | Its local database, read through the CLI | `opencode session list`, then `opencode session export <id>` |
-| Paseo | Agents run by its daemon, each with its provider's own transcript | `paseo ls --all --json`, then `paseo logs <id>` |
+| OpenCode | Its local database, read through the CLI | `opencode session list` (current project only, so run it in each project folder), then `opencode session export <id>` |
+| Paseo | Agents run by its daemon, each with its provider's own transcript | `paseo ls --all --json`, adding `--global` across projects, then `paseo logs <id>` |
 | A bot (Slack, Discord, Telegram) | The log or transcript folder its config names | Ask the user when the config does not say |
 
 ## Picking sessions
@@ -16,4 +16,4 @@ Where agent tools keep their sessions. Check which exist on this machine (`ls`, 
 - Match a session to a project by its folder slug or the `cwd` field in its first lines.
 - Match it to a skill with `grep -lE '<skill-name>/SKILL\.md|"skill":"<skill-name>"'` over the candidate files.
 - Read the first user message to know what the session was for before reading the rest.
-- Large JSONL files: extract the user and assistant text and the tool calls with `jq`, and skip base64 blobs and file dumps.
+- **Large JSONL files.** Extract the user and assistant text and the tool calls with `jq`, and skip base64 blobs and file dumps.

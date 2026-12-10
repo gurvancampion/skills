@@ -23,7 +23,7 @@ skills/
 | --- | --- |
 | [create-pr](skills/gurvan/create-pr) | Opens a GitHub PR or GitLab MR from the current branch: split commits, a description with Mermaid diagrams, before/after screenshots or videos. Replaces Matt Pocock's `pr`. |
 | [skill-authoring](skills/gurvan/skill-authoring) | Creates or fixes a skill: folder, frontmatter, description wording and body layout. |
-| [improve-skill](skills/gurvan/improve-skill) | Turns lessons from agent sessions, the current one or past transcripts from Claude Code, Cursor, Codex, OpenCode or Paseo, into skill edits or new skills. Applies them after approval, or opens a draft PR. Its `references/routine-prompt.md` schedules it with your agent's own cron or routine tool. |
+| [improve-skill](skills/gurvan/improve-skill) | Turns lessons from this conversation or past agent transcripts into skill edits or new skills, applied after approval or in a draft PR. Unlike `reflect` (current chat only, never opens PRs) and `retro` (environment improvements), it reads sessions across tools and can run on a schedule. |
 | [journal](skills/gurvan/journal) | Manages an Obsidian vault named `Brain`. Needs Obsidian 1.12.7+ with its command line enabled under **Settings > General > Advanced**; aggregated task dashboards optionally use the Tasks plugin. |
 | [omarchy-windows-vm](skills/gurvan/omarchy-windows-vm) | Builds, runs and tests code on Windows from Linux through the Omarchy Windows VM. One-time setup in its `SETUP.md`. |
 
