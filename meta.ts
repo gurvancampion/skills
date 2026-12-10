@@ -70,6 +70,14 @@ export const sources: Record<string, Source> = {
       'create-verification-skill': [['.cursor/skills/', '.agents/skills/']],
     },
   },
+  'backnotprop-pstack': {
+    repository: 'https://github.com/backnotprop/pstack',
+    target: 'pstack',
+    license: 'LICENSE',
+    skills: {
+      'skills/ketchup': 'ketchup',
+    },
+  },
   'context7': {
     repository: 'https://github.com/upstash/context7',
     target: 'context7',
