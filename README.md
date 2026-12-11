@@ -22,7 +22,7 @@ skills/
 | Skill | Description |
 | --- | --- |
 | [create-pr](skills/gurvan/create-pr) | Opens a GitHub PR or GitLab MR from the current branch: split commits, a description with Mermaid diagrams, before/after screenshots or videos. Replaces Matt Pocock's `pr`. |
-| [review-pr](skills/gurvan/review-pr) | Reviews a GitHub PR or GitLab MR with `code-review` and `ponytail-review`, deduplicates against existing threads, and drafts inline comments for approval before publishing. User-invoked (`/review-pr`). |
+| [review-pr](skills/gurvan/review-pr) | Reviews a GitHub PR or GitLab MR with `ocr` (`open-code-review` delegation mode) and `ponytail-review`, deduplicates against existing threads, and drafts unslopped inline comments for approval before publishing. User-invoked (`/review-pr`). |
 | [skill-authoring](skills/gurvan/skill-authoring) | Creates or fixes a skill: folder, frontmatter, description wording and body layout. |
 | [journal](skills/gurvan/journal) | Manages an Obsidian vault named `Brain`. Needs Obsidian 1.12.7+ with its command line enabled under **Settings > General > Advanced**; aggregated task dashboards optionally use the Tasks plugin. |
 | [omarchy-windows-vm](skills/gurvan/omarchy-windows-vm) | Builds, runs and tests code on Windows from Linux through the Omarchy Windows VM. One-time setup in its `SETUP.md`. |

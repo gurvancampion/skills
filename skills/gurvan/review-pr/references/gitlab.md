@@ -7,6 +7,7 @@ Commands for a repository whose remote is on GitLab, where a PR is a merge reque
 | Login | `glab auth status` |
 | MR metadata and SHAs | `glab mr view <iid> -F json`, fields `title`, `description`, `source_branch`, `target_branch`, `diff_refs.head_sha`, `diff_refs.base_sha` and `web_url` |
 | Open MR for current branch | `glab mr view -F json` |
+| Recheck remote head SHA | `glab mr view <iid> -F json \| jq -r '.diff_refs.head_sha'` |
 | CI pipeline status | `GLAB_NO_PROMPT=1 glab ci get --merge-request <iid> -F json`, fields `id`, `status` and `web_url`. This exits 0 on failure, so always read `.status` |
 | Logged-in user | `glab api user`, field `username` |
 | Existing discussions | `glab mr note list <iid> -F json \| jq '. // []'` |
@@ -48,13 +49,19 @@ glab mr note draft publish <iid> --yes
 
 Pass `--reviewer-state requested_changes` or `--reviewer-state reviewed` only when the user explicitly asks to set a review state.
 
-## Individual comment fallback
+## Individual comment fallback and thread reopening
 
 When `glab mr note draft` is unavailable or the user asks for immediate individual comments, use `glab mr note create` with the same file-backed body pattern:
 
 ```bash
 glab mr note create <iid> --file path/to/file.ts --line 42 -m "$(cat "$DIR/01.md")"
 glab mr note create <iid> --reply abc12345 -m "$(cat "$DIR/02.md")"
+```
+
+When the user approves reopening a resolved thread whose bug still applies on `<head_sha>`, pass the MR IID first and the discussion ID second:
+
+```bash
+glab mr note reopen <iid> abc12345
 ```
 
 ## Verify after publishing

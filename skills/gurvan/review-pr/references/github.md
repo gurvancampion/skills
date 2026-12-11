@@ -7,11 +7,39 @@ Commands for a repository whose remote is on GitHub. In `gh api` calls, `{owner}
 | Login | `gh auth status` |
 | PR metadata and head SHA | `gh pr view <number> --json number,title,body,baseRefName,headRefName,headRefOid,url,isCrossRepository` |
 | Open PR for current branch | `gh pr view --json number,title,body,baseRefName,headRefName,headRefOid,url,isCrossRepository` |
+| Recheck remote head SHA | `gh pr view <number> --json headRefOid --jq .headRefOid` |
 | CI checks | `gh pr checks <number>` |
 | Logged-in user | `gh api user --jq .login` |
-| Existing inline review comments | `gh api --paginate "repos/{owner}/{repo}/pulls/<number>/comments" --jq '.[] \| {id, in_reply_to_id, user: .user.login, path, line, original_line, side, body}'` |
 | Existing top-level comments | `gh pr view <number> --json comments --jq '.comments[] \| {author: .author.login, body}'` |
 | Fetch PR ref from a fork | `git fetch origin pull/<number>/head` |
+
+## Read existing review threads
+
+Use GraphQL instead of `gh pr view --comments` or REST `pulls/<n>/comments`, because only GraphQL exposes `isResolved`, `isOutdated` and thread node IDs:
+
+```bash
+OWNER="<owner>"; NAME="<repo>"
+gh api graphql --paginate -F number="<number>" -f owner="$OWNER" -f name="$NAME" -f query='
+query($owner: String!, $name: String!, $number: Int!, $endCursor: String) {
+  repository(owner: $owner, name: $name) {
+    pullRequest(number: $number) {
+      headRefOid
+      reviewThreads(first: 100, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes {
+          id path line isResolved isOutdated viewerCanResolve
+          comments(first: 100) {
+            pageInfo { hasNextPage endCursor }
+            nodes { id databaseId url body author { login } pullRequestReview { databaseId } }
+          }
+        }
+      }
+    }
+  }
+}'
+```
+
+When a thread has `comments.pageInfo.hasNextPage` set to `true`, fetch the remaining comments through `node(id: $thread) { ... on PullRequestReviewThread { comments(first: 100, after: $endCursor) { ... } } }` before acting.
 
 ## Publish inline comments as one batched review
 
@@ -43,16 +71,29 @@ gh api --method POST "repos/{owner}/{repo}/pulls/<number>/reviews" \
   --input /tmp/review-pr-<number>/review.json
 ```
 
-## Reply to existing review threads
+## Reply to or reopen existing review threads
 
-GitHub's batched review endpoint opens new threads only. Post each approved reply to another reviewer's thread using the root comment ID (the comment in that thread where `in_reply_to_id` is `null`):
+GitHub's batched review endpoint opens new threads only. Post each approved reply using the thread node ID returned by the GraphQL query above (`THREAD_ID`, not a comment or review ID):
 
 ```bash
-gh api --method POST "repos/{owner}/{repo}/pulls/<number>/comments/<root-comment-id>/replies" \
-  -F "body=@/tmp/review-pr-<number>/reply-01.md"
+gh api graphql -f thread="$THREAD_ID" -F "body=@/tmp/review-pr-<number>/reply-01.md" -f query='
+mutation($thread: ID!, $body: String!) {
+  addPullRequestReviewThreadReply(input: {pullRequestReviewThreadId: $thread, body: $body}) {
+    comment { url }
+  }
+}'
 ```
 
-Using `-F "body=@<file>"` reads the file directly without shell interpolation.
+Using `-F "body=@<file>"` reads the file directly without shell interpolation. When the user approves reopening a resolved thread whose bug still applies on `<head_sha>`, run:
+
+```bash
+gh api graphql -f thread="$THREAD_ID" -f query='
+mutation($thread: ID!) {
+  unresolveReviewThread(input: {threadId: $thread}) {
+    thread { id isResolved }
+  }
+}'
+```
 
 ## Verify after publishing
 
