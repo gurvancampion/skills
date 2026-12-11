@@ -8,7 +8,7 @@ Skills are grouped by origin under `skills/`, keeping an upstream category folde
 
 ```text
 skills/
-├── gurvan/       # hand-written: create-pr, skill-authoring, journal, omarchy-windows-vm
+├── gurvan/       # hand-written: create-pr, review-pr, skill-authoring, journal, omarchy-windows-vm
 ├── mattpocock/   # 26 skills from mattpocock/skills, in its engineering/ and productivity/ folders
 ├── pstack/       # blast-radius, create-verification-skill, maintain-verification-skill, create-formal-verification-skill,
 │                 # maintain-formal-verification-skill, reflect, statechart, unslop (cursor/plugins), ketchup (backnotprop/pstack)
@@ -22,6 +22,7 @@ skills/
 | Skill | Description |
 | --- | --- |
 | [create-pr](skills/gurvan/create-pr) | Opens a GitHub PR or GitLab MR from the current branch: split commits, a description with Mermaid diagrams, before/after screenshots or videos. Replaces Matt Pocock's `pr`. |
+| [review-pr](skills/gurvan/review-pr) | Reviews a GitHub PR or GitLab MR with `ocr` (`open-code-review` delegation mode) and `ponytail-review`, deduplicates against existing threads, and drafts unslopped inline comments for approval before publishing. User-invoked (`/review-pr`). |
 | [skill-authoring](skills/gurvan/skill-authoring) | Creates or fixes a skill: folder, frontmatter, description wording and body layout. |
 | [journal](skills/gurvan/journal) | Manages an Obsidian vault named `Brain`. Needs Obsidian 1.12.7+ with its command line enabled under **Settings > General > Advanced**; aggregated task dashboards optionally use the Tasks plugin. |
 | [omarchy-windows-vm](skills/gurvan/omarchy-windows-vm) | Builds, runs and tests code on Windows from Linux through the Omarchy Windows VM. One-time setup in its `SETUP.md`. |
