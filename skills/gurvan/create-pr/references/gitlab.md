@@ -28,6 +28,6 @@ glab mr create --target-branch <target> --source-branch <branch> \
 
 - For an open MR, run `glab mr update <iid> --description-file /tmp/pr-<slug>/body.md`.
 - The script reads the host and project from `origin` and calls the API over https on the default port. Pass `--host <api-host>` and `--repo <group/project>` when `origin` uses an SSH alias, another SSH hostname or a custom port.
-- Its token comes from `GITLAB_TOKEN`, then `glab config get token --host <host>`, and is never printed. When `glab` keeps the token in the system keyring, set `GITLAB_TOKEN`.
+- Its token comes from `glab config get token --host <host>`, then `GITLAB_TOKEN`, and is never printed. `GITLAB_TOKEN` goes only to `GITLAB_HOST`, or `gitlab.com` when that is unset, so a crafted `origin` cannot collect it. When `glab` keeps the token in the system keyring, set `GITLAB_TOKEN`, plus `GITLAB_HOST` for a self-managed instance.
 - Without `--body`, the script prints one `/uploads/...` URL per file.
 - An upload belongs to the project, not the MR, so the URL works in any description or comment of that project.

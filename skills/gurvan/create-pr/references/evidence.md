@@ -37,9 +37,9 @@ Pick the evidence by scenario. A PR touching several kinds of scenario carries s
 | Chrome DevTools MCP | `take_screenshot` with `filePath` | `screencast_start` with `filePath` (`.mp4`), then `screencast_stop` | `resize_page` |
 | Playwright MCP | `browser_take_screenshot` with `filename` | `browser_start_video`, `browser_stop_video`, when the server runs with `--caps=devtools` | `browser_resize` |
 | Another browser tool (Paseo, Claude in Chrome) | Its screenshot tool. When it returns image data, write it with a file tool or through stdin, because a command argument overflows | Usually none, so record with Playwright through `npx` | Its resize tool |
-| Playwright through `npx`, when Node is installed | `npx -y playwright screenshot --channel chrome --viewport-size 1440,900 --load-storage <state> <url> <file>` | A short script: `browser.newContext({ recordVideo: { dir, size }, viewport, storageState })`, drive the page, then `context.close()` writes the `.webm` | `--viewport-size`, `viewport` |
+| Playwright through `npx`, when Node is installed | `npx -y playwright@1 screenshot --channel chrome --viewport-size 1440,900 --load-storage <state> <url> <file>` | A short script: `browser.newContext({ recordVideo: { dir, size }, viewport, storageState })`, drive the page, then `context.close()` writes the `.webm` | `--viewport-size`, `viewport` |
 
-For Playwright, `npx -y playwright codegen --save-storage /tmp/pr-<slug>/auth.json <url>` opens a browser where the user logs in once, and later captures load that state. The file holds session cookies, so keep it out of the description and delete it during cleanup. Without a local Chrome, run `npx -y playwright install chromium` and drop `--channel chrome`.
+For Playwright, `npx -y playwright@1 codegen --save-storage /tmp/pr-<slug>/auth.json <url>` opens a browser where the user logs in once, and later captures load that state. The file holds session cookies, so keep it out of the description and delete it during cleanup. Without a local Chrome, run `npx -y playwright@1 install chromium` and drop `--channel chrome`.
 
 ## Videos
 

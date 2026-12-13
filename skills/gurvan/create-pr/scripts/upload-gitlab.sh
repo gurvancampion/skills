@@ -61,12 +61,31 @@ if [[ -z "$host" || -z "$repository" ]]; then
   exit 2
 fi
 
-token="${GITLAB_TOKEN:-}"
-if [[ -z "$token" ]] && command -v glab >/dev/null 2>&1; then
+# The host and path come from the remote, which the repository controls: allow only URL-safe names.
+if [[ ! "$host" =~ ^[A-Za-z0-9.-]+(:[0-9]+)?$ || ! "$repository" =~ ^[A-Za-z0-9._~/-]+$ || "$repository" == *..* ]]; then
+  printf 'Refusing unexpected GitLab host or project: %s %s\n' "$host" "$repository" >&2
+  exit 2
+fi
+
+# A glab token is stored per host, so it only goes where the user logged in.
+# GITLAB_TOKEN is not tied to a host, so it only goes to GITLAB_HOST (default gitlab.com).
+token=''
+if command -v glab >/dev/null 2>&1; then
   token="$(glab config get token --host "$host" 2>/dev/null || true)"
 fi
+if [[ -z "$token" && -n "${GITLAB_TOKEN:-}" ]]; then
+  trusted_host="${GITLAB_HOST:-gitlab.com}"
+  trusted_host="${trusted_host#*://}"
+  trusted_host="${trusted_host%%/*}"
+  if [[ "$host" == "$trusted_host" ]]; then
+    token="$GITLAB_TOKEN"
+  else
+    printf 'GITLAB_TOKEN is only sent to %s. For %s, set GITLAB_HOST=%s or run glab auth login --hostname %s.\n' "$trusted_host" "$host" "$host" "$host" >&2
+    exit 1
+  fi
+fi
 if [[ -z "$token" ]]; then
-  printf 'GitLab authentication is required for %s. Set GITLAB_TOKEN, or run glab auth login.\n' "$host" >&2
+  printf 'GitLab authentication is required for %s. Run glab auth login, or set GITLAB_TOKEN and GITLAB_HOST.\n' "$host" >&2
   exit 1
 fi
 
