@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/backnotprop/pstack
 - Path: `skills/ketchup`
-- Commit: `c1a4e9f5775f9230341c4863b8cbf2be90d668d8`
+- Commit: `a1940ee2ebf6759bf801878b114f895d40dd0e50`
