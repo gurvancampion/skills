@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/cursor/plugins
 - Path: `pstack/skills/blast-radius`
-- Commit: `ae5650febf4320793844c12c4adaa937f417f8da`
+- Commit: `67f6abcbeaa4b549c30f7fd7074424b3f747dcab`
