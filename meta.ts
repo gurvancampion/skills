@@ -63,11 +63,20 @@ export const sources: Record<string, Source> = {
       'pstack/skills/create-verification-skill': 'create-verification-skill',
       'pstack/skills/maintain-formal-verification-skill': 'maintain-formal-verification-skill',
       'pstack/skills/maintain-verification-skill': 'maintain-verification-skill',
+      'pstack/skills/reflect': 'reflect',
       'pstack/skills/statechart': 'statechart',
       'pstack/skills/unslop': 'unslop',
     },
     replace: {
       'create-verification-skill': [['.cursor/skills/', '.agents/skills/']],
+    },
+  },
+  'backnotprop-pstack': {
+    repository: 'https://github.com/backnotprop/pstack',
+    target: 'pstack',
+    license: 'LICENSE',
+    skills: {
+      'skills/ketchup': 'ketchup',
     },
   },
   'context7': {
