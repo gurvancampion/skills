@@ -58,6 +58,7 @@ export const sources: Record<string, Source> = {
     license: 'pstack/LICENSE',
     skills: {
       'pstack/skills/blast-radius': 'blast-radius',
+      'pstack/skills/correct': 'correct',
       'pstack/skills/create-formal-verification-skill': 'create-formal-verification-skill',
       'pstack/skills/create-verification-skill': 'create-verification-skill',
       'pstack/skills/maintain-formal-verification-skill': 'maintain-formal-verification-skill',
