@@ -25,7 +25,11 @@ jobs:
           commit-message: 'chore: sync upstream skills'
           delete-branch: true
           title: 'chore: sync upstream skills'
+          assignees: gurvancampion
+          reviewers: gurvancampion
           body: |
+            @gurvancampion upstream skills changed, ready for your review.
+
             Moves the pinned `sources/` submodules to their upstream tips and regenerates the skill copies.
 
             Review the changed skill instructions before merging: agents run them with full permissions. This workflow never auto-merges.
