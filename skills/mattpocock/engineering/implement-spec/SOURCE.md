@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/mattpocock/skills
 - Path: `skills/engineering/implement-spec`
-- Commit: `7dd7987c1ed67ba8703b93955830fc755546ec21`
+- Commit: `dc4eb4d7e5e8c7a6720fb10d7823984ad11b49bf`
