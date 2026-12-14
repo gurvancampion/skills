@@ -2,12 +2,12 @@
 name: improve-skill
 description: Use when turning lessons from this conversation or past agent transcripts into skill edits, description fixes for missed triggers, or new skills. Proposes edits, then applies them locally or in a draft PR.
 metadata:
-  version: "2026.12.10"
+  version: "2026.12.14"
 ---
 
 # Improve skills from sessions
 
-Mine agent sessions for **lessons** that would change what a future agent does, and turn each into an edit to a skill, a new skill, or a backlog check. Done when the Accepted / Rejected / Backlog report is delivered and the approved rows are applied, locally or in a draft PR.
+Mine agent sessions for **lessons** that would change what a future agent does, and turn each into an edit to a skill, a new skill, or a backlog check. Done when the report is delivered and the approved rows are applied, locally or in a draft PR.
 
 > **Override.** An explicit user instruction wins over this skill.
 
@@ -72,22 +72,21 @@ When the target says it but the guidance is buried or weakly worded, accept a wo
 
 ## 4. Report
 
-Use exactly this format, one sentence per cell:
+Keep the report short and scannable for a human. Omit empty sections, use short skill names with their editable source instead of full filesystem paths, use session counts instead of raw session IDs, and summarize rejected items as counts by reason (expand only when asked).
 
 ```markdown
-## Accepted
+**Scanned:** <N> sessions (<date range>, breakdown by tool).
+**Filtered out:** <N> rejected (<count> <reason>, ...). Ask to expand if needed.
 
-| # | Problem | Proposal | Target |
+## Proposals
+
+| # | Skill (source) | Why | Change |
 |---|---|---|---|
-| 1 | <failure seen in the session> | <the edit> | <skill path + section, `tune description: <path>`, or `new skill: <name>`> |
-
-## Rejected
-
-- <principle>. Reason: <drifts | no-op | one-off | already-covered | skill-not-used | existing-skill-first>
+| 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <the edit, `tune description`, or `new skill: <name>`> |
 
 ## Backlog
 
-- <pattern>. Hit in: <session>. Mechanism: <lint rule, script, type, test or flag that enforces it>
+- **<pattern>** (<N> sessions): <lint rule, script, type, test or flag that enforces it>
 ```
 
 ## 5. Apply
@@ -113,11 +112,11 @@ Done when every approved row is applied, or the draft PR is open, and each touch
 
 ## 6. Return
 
-- Sessions read: tool, project and date range.
-- Edits applied: skill path, one line each.
+After applying approved rows (or when finishing a PR run), return only the sections that apply without repeating the report from step 4:
+
+- Edits applied: skill name and path, one line each.
 - New skills: path, one line each.
-- Backlog: one line each, filed (and where) or left in the report.
-- Rejected: count by reason.
-- The draft PR URL, and every choice made without the user.
+- Backlog filed: item and tracker link, when filed.
+- Draft PR URL and any choice made without the user.
 
 To run this on a schedule, give the user the prompt in [routine-prompt](references/routine-prompt.md). Scheduling stays with their agent's cron or routine tool.

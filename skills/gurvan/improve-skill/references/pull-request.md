@@ -12,7 +12,7 @@ Delivery through a draft PR. An interactive run carries the rows the user picked
 6. **Privacy.** The repo may be public. Skill text, commits and the PR body carry no secrets, tokens, customer or client names, project folder names, private URLs or home paths. Evidence is paraphrased.
 7. **Publish.** One commit per skill, following the target repo's commit convention (its `git log` and contributing docs). Push the branch and open the PR with `gh pr create -R <owner/repo> --draft --title 'improve-skill: <YYYY-MM-DD>'`, or the platform's equivalent. The body holds:
    - Sessions read: tool, date range and session count only.
-   - The Accepted table.
+   - The Proposals table.
    - Rejected as counts by reason.
    - The Backlog, without the session each item came from.
    - The checks run, with their results.

@@ -7,8 +7,8 @@ Where agent tools keep their sessions. Check which exist on this machine (`ls`, 
 | Claude Code | `~/.claude/projects/<cwd with / and . as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/` | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
 | Cursor | `~/.cursor/projects/<workspace-slug>/agent-transcripts/`, as `<id>.jsonl`, `<id>/<id>.jsonl` or `<parent>/subagents/<child>.jsonl` | `ls -t` on those three globs |
 | Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` | `find ~/.codex/sessions -name '*.jsonl' -mtime -7` |
-| OpenCode | Its local database, read through the CLI | `opencode session list` (current project only, so run it in each project folder), then `opencode session export <id>` |
-| Paseo | Agents run by its daemon, each with its provider's own transcript | `paseo ls --all --json`, adding `--global` across projects, then `paseo logs <id>` |
+| OpenCode | Local SQLite database (`~/.local/share/opencode/opencode.db`) or the CLI | `opencode session list` (current project only) and `opencode session export <id>`. For cross-project scans or large sessions where export truncates, query `~/.local/share/opencode/opencode.db` read-only |
+| Paseo | Agents run by its daemon, each with its provider's own transcript | `paseo ls --all --json` (`--global` across projects), then `paseo logs <id> --json`. Deduplicate Claude Code and OpenCode agents already read from their own stores, keeping `paseo logs` for providers without local transcript files |
 | A bot (Slack, Discord, Telegram) | The log or transcript folder its config names | Ask the user when the config does not say |
 
 ## Picking sessions
