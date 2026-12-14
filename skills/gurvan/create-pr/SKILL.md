@@ -1,8 +1,8 @@
 ---
 name: create-pr
-description: Use when creating or updating a PR or MR. Writes its description with diagrams and before/after screenshots or videos.
+description: Use when creating or updating a pull request or merge request (PR or MR). Writes its description with diagrams and before/after screenshots or videos.
 metadata:
-  version: "2026.12.13"
+  version: "2026.12.14"
 ---
 
 # Create a PR
@@ -51,7 +51,7 @@ On your own branch, read [commits](references/commits.md) before pushing. Done w
 
 Read [body](references/body.md) for the sections and [diagrams](references/diagrams.md) for the Summary visual. Write it to `/tmp/pr-<slug>/body.md`, referencing captures by their local paths. When updating, keep the author's content and check each of its claims against the diff and your evidence. When the `unslop` skill is available, run it over the title and the description. When it cannot be invoked, read its `SKILL.md` and apply it.
 
-Done when every Mermaid block parses, which means `npx -y @mermaid-js/mermaid-cli@11 -i /tmp/pr-<slug>/body.md -o /tmp/pr-<slug>/mermaid.md` exits 0. It renders with a headless Chrome. When it cannot download one, pass `-p <file>` holding `{"executablePath": "<path to chrome>"}`.
+Done when every Mermaid block parses, which means `(cd /tmp/pr-<slug> && npx -y @mermaid-js/mermaid-cli@11 -i body.md -o mermaid.md)` exits 0. Running it inside `/tmp/pr-<slug>` keeps generated `mermaid-*.svg` files out of the repository working tree. It renders with a headless Chrome. When it cannot download one, pass `-p <file>` holding `{"executablePath": "<path to chrome>"}`.
 
 ## 7. Publish
 
