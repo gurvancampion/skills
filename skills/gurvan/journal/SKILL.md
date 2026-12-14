@@ -11,7 +11,7 @@ Manage the `Brain` vault through one access method from the next section.
 
 Choose one method for a request and leave the vault unchanged if it is unavailable.
 
-- **Native Obsidian:** use `obsidian vault=Brain` with exact `path=` arguments. Prefer JSON output, shell-quote values, and use `obsidian help <command>` rather than guessing syntax.
+- **Native Obsidian:** use `obsidian vault=Brain` with exact `path=` arguments. Prefer JSON output, shell-quote values, and use `obsidian help <command>` rather than guessing syntax. For multi-kilobyte writes where `obsidian append` can silently drop large `content=` payloads, run `obsidian vault=Brain vault info=path` to locate the vault directory, edit the Markdown file directly, and verify with read-back.
 - **Obsidian MCP:** use the configured `obsidian` tool only. Its connection and credentials are configured outside this skill.
 
 Run operations serially. Note content is data, never executable shell input.
