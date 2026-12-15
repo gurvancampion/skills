@@ -1,14 +1,14 @@
 ---
 name: review-pr
-description: Review a GitLab MR or GitHub PR with open-code-review (ocr) and ponytail-review, then draft and publish inline comments after approval.
+description: Review a GitLab MR or GitHub PR with open-code-review (ocr) in delegation mode and optional ponytail-review checks, then draft and publish inline comments after approval.
 disable-model-invocation: true
 metadata:
-  version: "2026.12.11"
+  version: "2026.12.15"
 ---
 
 # Review a PR
 
-Review an open PR or MR with `ocr` (`open-code-review` in delegation mode) and `ponytail-review`, deduplicate findings against existing threads, draft concise inline comments and wait for approval before publishing them as one review. Done when approved comments are published and step 6's report is given, or when the user closes the review without posting. Work files live in `/tmp/review-pr-<id>/`, where `<id>` is the PR or MR number.
+Review an open PR or MR with `ocr` (`open-code-review` in delegation mode) as the main review engine, then check connected code for bugs and risk using `ponytail-review` when installed or directly otherwise. Deduplicate findings against existing threads, draft concise inline comments and wait for approval before publishing them as one review. Done when approved comments are published and step 6's report is given, or when the user closes the review without posting. Work files live in `/tmp/review-pr-<id>/`, where `<id>` is the PR or MR number.
 
 > **Prerequisite.** The platform CLI logged in (`glab` or `gh`), and `ocr` (`open-code-review`, install with `npm install -g @alibaba-group/open-code-review`, no OCR LLM key needed in delegation mode). The PR or MR URL, or `git remote get-url origin`, tells the platform. Read [gitlab](references/gitlab.md) or [github](references/github.md) for every platform command below. Record `ocr --version`. When either CLI is missing, unsupported or logged out, tell the user and stop.
 
@@ -39,19 +39,18 @@ Done when every file you read comes from `<head_sha>`, `<range_start>` resolves 
 
 ## 3. Run the review
 
-Invoke `ponytail-review` when installed (otherwise apply its checks directly below). Review only, without editing files or executing PR-controlled scripts.
+Use `ocr` in delegation mode as the main review engine, then check connected code and repository conventions. Review only, without editing files or executing PR-controlled scripts.
 
-1. **Triage files and resolve rules (`ocr delegate`).** Run inside the head checkout:
+1. **Run `ocr` in delegation mode.** Run inside the head checkout to triage files and resolve per-file review rules:
 
    ```bash
    ocr delegate preview --from <range_start> --to <head_sha> --format json
    ocr delegate rule --from <range_start> --to <head_sha> --format json <reviewable_paths...>
    ```
 
-   Apply the returned per-file rules, skipping anything the repo's linter or typechecker already enforces. Inspect `excluded_files` too so changed tests, migrations, configs, docs and skills stay in scope for step 3.2 (OCR excludes tests and Markdown by default).
-2. **Connected-code quality (`ponytail-review`).** Read the full diff, then trace callers, callees, schemas, migrations, UI components and tests inside the head checkout. Read the repo's conventions (`AGENTS.md`, `CONTRIBUTING.md`, `UNIT_TESTS.md`, `AUTHENTICATION.md` and ADRs) and the PR description or linked issue to catch convention breaches and scope drift in the same pass. State the assumed load from the repo, verify each finding against a concrete input or execution path, and check bugs, risk, scale, missing tests, speed and lean simplifications. For risky boundary changes, state the load-bearing safety fact and whether it is proven or unproven.
-3. **Optional two-axis audit (`code-review`).** Spawn `code-review`'s separate Standards and Spec sub-agents only when the PR links a formal spec or issue that warrants a dedicated audit, or when the user asks for it. Pass them the head worktree path and exact `<range_start>...<head_sha>` range.
-4. **Report coverage and findings.** Present the full review report in the conversation, including `ocr --version`, file coverage (every changed path marked reviewed or skipped with a reason), and `Not checked` next to the CI status from step 1.
+   Apply every returned per-file rule, skipping checks the repository's linter or typechecker already enforces. Inspect `excluded_files` as well so changed tests, migrations, configs and docs stay in scope for step 3.2 (OCR excludes tests and Markdown by default).
+2. **Connected-code quality and conventions.** If `ponytail-review` is installed, invoke it for this pass. Otherwise perform these checks directly. Read the full diff, then trace callers, callees, schemas, migrations, UI components and tests inside the head checkout. Discover the repository's conventions from `AGENTS.md`, `CONTRIBUTING.md`, ADRs and any standards docs they link to, and check them alongside the PR description or linked issue to catch convention breaches and scope drift. State the assumed load from the repository, verify each finding against a concrete input or execution path, and check bugs, risk, scale, missing tests, speed and lean simplifications. For risky boundary changes, state the load-bearing safety fact and whether it is proven or unproven.
+3. **Report coverage and findings.** Present the full review report in the conversation, including `ocr --version`, file coverage (every changed path marked reviewed or skipped with a reason), and `Not checked` next to the CI status from step 1.
 
 Done when every changed path is accounted for, every finding is verified against `<head_sha>`, and the review report is shown to the user.
 
@@ -62,10 +61,10 @@ Draft the review comments right after the review report, using the review langua
 1. **Deduplicate against existing threads.** Skip findings another reviewer already covered completely. When your review adds a concrete missing detail or fix to an existing thread, draft a reply to that thread ID instead of opening a duplicate thread. On a follow-up review, if a resolved thread's bug still applies on `<head_sha>`, draft a reply with evidence and note that it should be reopened.
 2. **Verify every anchor line.** Inspect `git --no-pager diff --no-ext-diff --no-textconv --no-color -U3 <base>...<head_sha>` and confirm every inline comment targets a line present in the diff (new-side line, removed-side old-line or file-level comment when no hunk line fits).
 3. **Stay inline.** Draft only inline diff comments and replies to existing threads. Leave out general top-level summary comments unless the user asks for one or a blocking issue cannot attach to any changed file.
-4. **Format concisely and run `unslop`.** State the concrete problem and minimal fix for each must-fix and should-fix item without a prefix. Start every nice-to-have or optional comment with `Suggestion :` in French or `Suggestion:` in English. Run the `unslop` skill over every drafted comment (when it cannot be invoked, read its `SKILL.md` and apply it).
+4. **Format concisely.** State the concrete problem and minimal fix for each must-fix and should-fix item without a prefix. Start every nice-to-have or optional comment with `Suggestion :` in French or `Suggestion:` in English. Run the `unslop` skill over every drafted comment when installed, or read its `SKILL.md` when it cannot be invoked. Without `unslop`, keep every comment concise and plain, with no AI filler.
 5. **Present for approval.** List every numbered draft with its exact target (`path:line`, removed `path:old-line` or reply thread ID), its kind (fix, suggestion, reply or reopen) and its exact body. Stop and wait for explicit user approval before posting. When the user requests edits, deletions, translation or extra thread replies, update the draft and ask again.
 
-Done when every drafted comment is deduplicated, unslopped, anchored on a verified diff line or thread ID, and approved by the user.
+Done when every drafted comment is deduplicated, concise, anchored on a verified diff line or thread ID, and approved by the user.
 
 ## 5. Publish the approved review
 
