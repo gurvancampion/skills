@@ -121,5 +121,3 @@ After applying approved rows (or when finishing a PR run), return only the secti
 - New skills: path, one line each.
 - Backlog filed: item and tracker link, when filed.
 - Draft PR URL and any choice made without the user.
-
-To run this on a schedule, give the user the prompt in [routine-prompt](references/routine-prompt.md). Scheduling stays with their agent's cron or routine tool.

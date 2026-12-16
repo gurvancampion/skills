@@ -1,6 +1,6 @@
 # Sources
 
-Where agent tools keep their sessions. Check which exist on this machine (`ls`, `command -v`) before asking the user, and ask for any tool, bot or remote host not listed here. Layouts change between versions, so trust what you find over this table.
+Where agent tools keep their sessions. Run on the machine or host that holds the transcripts, since a cloud routine cannot read local session files. Check which exist on this machine (`ls`, `command -v`) before asking the user, and ask for any tool, bot or remote host not listed here. Layouts change between versions, so trust what you find over this table.
 
 | Tool | Sessions | List recent |
 |---|---|---|
