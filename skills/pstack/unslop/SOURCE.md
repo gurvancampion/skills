@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/cursor/plugins
 - Path: `pstack/skills/unslop`
-- Commit: `67f6abcbeaa4b549c30f7fd7074424b3f747dcab`
+- Commit: `0a7e681e52d45436846fd182ca728e7d5b5f7435`
