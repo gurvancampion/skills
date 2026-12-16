@@ -22,7 +22,7 @@ skills/
 | Skill | Description |
 | --- | --- |
 | [create-pr](skills/gurvan/create-pr) | Opens a GitHub PR or GitLab MR from the current branch: split commits, a description with Mermaid diagrams, before/after screenshots or videos. Replaces Matt Pocock's `pr`. |
-| [review-pr](skills/gurvan/review-pr) | Reviews a GitHub PR or GitLab MR with `ocr` (`open-code-review` delegation mode) and optional `ponytail-review` quality checks, deduplicates against existing threads, and drafts concise inline comments for approval before publishing. User-invoked (`/review-pr`). |
+| [review-pr](skills/gurvan/review-pr) | Reviews a GitHub PR or GitLab MR with `ocr` (`open-code-review` delegation mode) and optional `ponytail-review` quality checks, deduplicates against existing threads, and drafts concise inline comments for approval before publishing. |
 | [skill-authoring](skills/gurvan/skill-authoring) | Creates or fixes a skill: folder, frontmatter, description wording and body layout. |
 | [retro-skills](skills/gurvan/retro-skills) | Runs a skill retro on this conversation or past transcripts across harnesses (Claude Code, OpenCode, Paseo, Hermes, bots) to suggest skill edits or new skills, as a concise report or applied locally / in a draft PR. Unlike `reflect` (current chat only, never opens PRs) and `retro` (environment improvements), it reads sessions across tools and runs on a schedule. |
 | [journal](skills/gurvan/journal) | Manages an Obsidian vault named `Brain`. Needs Obsidian 1.12.7+ with its command line enabled under **Settings > General > Advanced**; aggregated task dashboards optionally use the Tasks plugin. |

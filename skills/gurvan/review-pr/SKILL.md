@@ -1,9 +1,8 @@
 ---
 name: review-pr
-description: Review a GitLab MR or GitHub PR with open-code-review (ocr) in delegation mode and optional ponytail-review checks, then draft and publish inline comments after approval.
-disable-model-invocation: true
+description: Use when reviewing an open GitLab MR or GitHub PR (by URL, number, or current branch) with open-code-review (ocr) in delegation mode and optional ponytail-review checks, then drafting and publishing inline comments after approval.
 metadata:
-  version: "2026.12.15"
+  version: "2026.12.16"
 ---
 
 # Review a PR
