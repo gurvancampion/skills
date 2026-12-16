@@ -1,13 +1,13 @@
 ---
-name: improve-skill
-description: Use when turning lessons from this conversation or past agent transcripts into skill edits, description fixes for missed triggers, or new skills. Proposes edits, then applies them locally or in a draft PR.
+name: retro-skills
+description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills. Delivers a concise report, or applies changes locally or in a draft PR.
 metadata:
-  version: "2026.12.14"
+  version: "2026.12.16"
 ---
 
-# Improve skills from sessions
+# Retro skills
 
-Mine agent sessions for **lessons** that would change what a future agent does, and turn each into an edit to a skill, a new skill, or a backlog check. Done when the report is delivered and the approved rows are applied, locally or in a draft PR.
+Mine agent sessions from any harness for **lessons** that would change what a future agent does, and turn each into an edit to a skill, a new skill, or a backlog check. Done when the report is delivered (in report-only mode) or the approved rows are applied, locally or in a draft PR.
 
 > **Override.** An explicit user instruction wins over this skill.
 
@@ -20,8 +20,9 @@ Before step 1, pick a source and a delivery from the request.
 
 | Delivery | When | Approval |
 |---|---|---|
-| **Local** | Default | The user picks rows in step 5, applied in the source repo or skills folder |
-| **Pull request** | The user names a repo to receive a PR, or the run is unattended | Interactive, the user picks rows first. Unattended, every Accepted row goes in and the draft PR is the review gate |
+| **Report only** | Scheduled review, chat bot, or the user asks only for suggestions | Deliver the report in step 4 and stop without editing files |
+| **Local** | Default interactive run | The user picks rows in step 5, applied in the source repo or skills folder |
+| **Pull request** | The user names a repo to receive a PR, or an unattended PR run | Interactive, the user picks rows first. Unattended, every Accepted row goes in and the draft PR is the review gate |
 
 The user always decides which repo receives a PR. Never pick it from a skill's `git remote`, and never open one on a third-party upstream repo the user did not name.
 
@@ -102,6 +103,8 @@ Before editing, run the `already-covered` test again against the source file, si
 
 Apply each row by size. A line, a bullet or a description goes in directly. A new section, a new skill or a rewrite goes through `skill-authoring`, or the environment's own skill-creation skill, with the row and its evidence as input. With neither installed, match the layout of the target repo's existing skills, and mention that the user can install one, such as `skill-creator` from `anthropics/skills` on GitHub.
 
+**Report-only delivery.** Deliver the report from step 4 and stop without editing files or opening a PR.
+
 **Local delivery.** Show the report and wait for the user to pick rows. Apply only those. When the user asks for a PR, hand the picked rows to [pull-request](references/pull-request.md) instead.
 
 **Pull request delivery.** Read [pull-request](references/pull-request.md). An unattended run applies every Accepted row there.
@@ -118,5 +121,3 @@ After applying approved rows (or when finishing a PR run), return only the secti
 - New skills: path, one line each.
 - Backlog filed: item and tracker link, when filed.
 - Draft PR URL and any choice made without the user.
-
-To run this on a schedule, give the user the prompt in [routine-prompt](references/routine-prompt.md). Scheduling stays with their agent's cron or routine tool.

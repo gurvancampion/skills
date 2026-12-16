@@ -1,8 +1,8 @@
 # Credits
 
-`improve-skill` adapts pstack's MIT-licensed `reflect` skill by Lauren Tan, https://github.com/cursor/plugins/tree/main/pstack/skills/reflect (commit `ae5650fe`): the untrusted-transcript rule, what to scan for, the 6-month durability bar, the used-or-missed skill scope, the already-covered check, the drift examples, the Backlog for enforceable rules and the Accepted / Rejected / Backlog report.
+`retro-skills` adapts pstack's MIT-licensed `reflect` skill by Lauren Tan, https://github.com/cursor/plugins/tree/main/pstack/skills/reflect (commit `ae5650fe`): the untrusted-transcript rule, what to scan for, the 6-month durability bar, the used-or-missed skill scope, the already-covered check, the drift examples, the Backlog for enforceable rules and the Accepted / Rejected / Backlog report.
 
-Past sessions across tools, pull request delivery and the routine prompt are new.
+Past sessions across tools, report-only delivery and pull request delivery are new.
 
 ## Licence notice
 
