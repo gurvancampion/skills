@@ -12,6 +12,8 @@ Commands for a repository whose remote is on GitHub. In commands below, `<skill-
 | Labels | `gh label list` |
 | PR template | `.github/PULL_REQUEST_TEMPLATE*`, `.github/pull_request_template.md` |
 | PR reference in text | `#123` |
+| Review threads and CI status | `gh pr view <n> --json reviews,comments,statusCheckRollup` and `gh api repos/{owner}/{repo}/pulls/<n>/comments` |
+| Reply to a review comment | `gh api repos/{owner}/{repo}/pulls/<n>/comments/<comment-id>/replies -f body="..."` |
 
 ## Create or update, with uploads
 

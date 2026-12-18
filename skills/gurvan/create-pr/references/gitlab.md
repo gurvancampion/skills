@@ -12,6 +12,9 @@ Commands for a repository whose remote is on GitLab, where a PR is a merge reque
 | Labels | `glab label list -P 100`. Use only existing labels, because `glab` creates a missing one silently |
 | MR template | `.gitlab/merge_request_templates/` |
 | MR reference in text | `!123` |
+| Unresolved threads | `glab mr note list <iid> -F json \| jq '. // []'` |
+| Reply to or resolve a thread | `glab mr note create <iid> --reply <discussion-id> -m "..."` and `glab mr note resolve <iid> <discussion-id>` |
+| Latest CI status | `GLAB_NO_PROMPT=1 glab ci get --merge-request <iid> -F json` |
 
 ## Create or update, with uploads
 

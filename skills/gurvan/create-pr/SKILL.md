@@ -1,17 +1,19 @@
 ---
 name: create-pr
-description: Use when creating or updating a pull request or merge request (PR or MR). Writes its description with diagrams and before/after screenshots or videos.
+description: Use when creating or updating a pull request or merge request (PR or MR), attaching screenshots or evidence, addressing review comments, or rebasing and restacking a PR branch. Writes a concise description with diagrams and before/after evidence.
 metadata:
-  version: "2026.12.14"
+  version: "2026.12.18"
 ---
 
 # Create a PR
 
-A reviewer understands the change from the description alone: what changed and why, a diagram of the behaviour that moved, and evidence that it works. Done when the PR is published and step 8's report is given. Work files live in `/tmp/pr-<slug>/`, where `<slug>` is the head branch name with every character outside `A-Za-z0-9._-` replaced by `-`.
+A reviewer understands the change from the description alone: what changed and why, a compact visual of the behaviour that moved, and evidence that it works. Done when the PR is published and step 8's report is given. Work files live in `/tmp/pr-<slug>/`, where `<slug>` is the head branch name with every character outside `A-Za-z0-9._-` replaced by `-`.
 
 > **Prerequisite.** The platform's CLI, logged in. The remote's host (`git remote get-url origin`) tells the platform. Read its file, [github](references/github.md) or [gitlab](references/gitlab.md), for every platform command below. On another platform, use its own CLI or API for the same operations. When the CLI is missing or logged out, tell the user and stop.
 
 > **Override.** An explicit user instruction wins over this skill.
+
+**Review feedback and rebasing.** When addressing review comments, resolving threads, or rebasing or restacking an open PR, read [followup](references/followup.md) before modifying commits or threads.
 
 ## 1. Read the conventions
 
@@ -30,7 +32,7 @@ Done when you can state each row's answer. Ask what is still unknown in one mess
 1. Work on the PR's head branch. When it is not checked out, add `git worktree add --detach /tmp/pr-<slug>/head-tree origin/<head>` and work there, leaving the user's checkout as it is. In your own checkout, `git status --short` is empty. Otherwise commit the work or ask the user what it is. Then `git fetch origin <target>`.
 2. Record the merge base, `git merge-base origin/<target> HEAD`, and the range `<base>..HEAD`. The branch is stacked when another open PR's head branch is part of it. For each open PR's head branch, run `git fetch origin <head>`, then `git merge-base --is-ancestor origin/<head> HEAD`. A stacked branch targets that head branch, and the description covers only its own commits.
 3. Read the full diff. Set generated files, lockfiles and snapshots apart from runtime code.
-4. Trace changed code to its entry points, callers and external boundaries. Every architecture claim in the description cites a path or symbol.
+4. Trace changed code to its entry points, callers and external boundaries so every architecture claim is grounded in the diff, citing only the key paths or symbols a reviewer needs.
 5. List the changed **scenarios**, each with a short id: UI states, user flows, state transitions, ordering of async work, failure and recovery paths. Judge from the diff which scenarios a user can see or interact with, such as screens, styles, copy or rendered output. Those get screenshots or videos in step 4, the others get diagrams and test or command evidence.
 
 Done when every changed runtime file maps to a scenario, or is marked generated or behaviour-preserving.

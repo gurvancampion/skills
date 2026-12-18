@@ -1,6 +1,6 @@
 # Diagrams
 
-Pick the smallest view that makes the key point clear, next to the short text it supports. Use one or two per description, and a third only when each answers a different reviewer question. Keep only the calls, files, states and boundaries the point needs, named after real symbols.
+Pick the smallest view that makes the key point clear, next to the short text it supports. Use one diagram by default, and a second only when a `Before`/`After` pair or a distinct boundary needs it. Keep labels short and include only the calls, files, states and boundaries the point needs.
 
 ## Which view
 
