@@ -10,7 +10,7 @@ Use this reference when an open PR or MR already has review comments to address,
 
 ## 2. Apply fixes
 
-1. Commit fixes on top of the reviewed branch as normal commits named after what they fix, rather than rewriting reviewed history.
+1. Commit fixes on top of the reviewed branch as normal commits named after what they fix, keeping reviewed commits intact.
 2. Run the project checks covering the touched packages and record the results.
 3. Push with `git push origin '<branch>'`, or `--force-with-lease` after a rebase.
 
@@ -20,7 +20,7 @@ Use this reference when an open PR or MR already has review comments to address,
 2. Back up the current head before rebasing: `bk="backup/<slug>-$(date +%Y%m%d%H%M%S)"; git branch "$bk" HEAD`.
 3. Rebase onto the updated target: `git rebase 'origin/<target>'`.
 4. For a stacked child PR whose base PR was rebased or merged, restack only the child's own commits onto the new base: `git rebase --onto '<new-base>' '<old-base>' '<child-branch>'`.
-5. Resolve lockfile or generated-file conflicts by regenerating them with the repository's package manager or build command rather than hand-editing merge markers.
+5. Resolve lockfile or generated-file conflicts by regenerating them with the repository's package manager or build command.
 6. Re-run the affected checks after the rebase, then push with `git push --force-with-lease origin '<branch>'`.
 
 ## 4. Reply, resolve and verify
