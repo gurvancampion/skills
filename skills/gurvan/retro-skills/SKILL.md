@@ -1,6 +1,6 @@
 ---
 name: retro-skills
-description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills. Delivers a concise report, or applies changes locally or in a draft PR.
+description: Use when running a skill retro on this conversation or past agent transcripts, or applying the approved rows of an earlier retro or skill-audit report, to suggest skill edits, description fixes for missed triggers, or new skills. Delivers a concise report, or applies changes locally or in a draft PR.
 metadata:
   version: "2026.12.19"
 ---
@@ -110,6 +110,8 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 ```
 
 ## 5. Apply
+
+When the request applies rows from an earlier report, start here with that report's approved rows as the Accepted list, and run the step 3 tests again on each before editing.
 
 Find the **editable source** of each target first. `readlink -f` on an installed skill shows the repo behind a symlink. These are read-only copies that the next install, update or sync overwrites, never the place to edit:
 
