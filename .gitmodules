@@ -22,3 +22,7 @@
 	path = sources/backnotprop-pstack
 	url = https://github.com/backnotprop/pstack.git
 	shallow = true
+[submodule "sources/hermes-agent"]
+	path = sources/hermes-agent
+	url = https://github.com/NousResearch/hermes-agent.git
+	shallow = true

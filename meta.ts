@@ -107,6 +107,14 @@ export const sources: Record<string, Source> = {
       'comfy_cli/skills/comfy-relay': 'comfy-relay',
     },
   },
+  'hermes-agent': {
+    repository: 'https://github.com/NousResearch/hermes-agent',
+    target: 'hermes-agent',
+    license: 'LICENSE',
+    skills: {
+      'skills/email/himalaya': 'himalaya',
+    },
+  },
 }
 
 /** Hand-written origin folders under `skills/`. Sync never writes into them. */
