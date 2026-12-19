@@ -77,7 +77,7 @@ When a lesson rests on how a tool, script, service or installed copy behaves, ch
 
 Before proposing a new skill, search the other harness skill folders and upstream source checkouts on the machine, `git log --all` and the open PRs of the target repo, and the project's scripts and docs.
 
-When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
+When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed, unless the skill's frontmatter sets `disable-model-invocation: true` (or the period's copy did). No description change helps then. Name the skill in the brief, role or `AGENTS.md` that should invoke it as an `other` row, or ask whether to allow model invocation. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
 
 ## 4. Report
 
