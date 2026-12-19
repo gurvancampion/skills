@@ -71,7 +71,7 @@ Read the loaded copy of each target skill or the proposed owner file in full bef
 | Existing skill first | A new skill is proposed while an existing one is a real home | Rejected, `existing-skill-first` |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
 
-When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. Put surviving `other` rows in Other homes for reporting only. Only skill proposals go in Accepted.
+When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
 
 ## 4. Report
 
@@ -88,7 +88,7 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 |---|---|---|---|
 | 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <the edit, `tune description`, or `new skill: <name>`> |
 
-## Other homes (report only)
+## `AGENTS.md`, prompts & config (report only)
 
 | Owner file | Recurring problem | Suggested instruction |
 |---|---|---|

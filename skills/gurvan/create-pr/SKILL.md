@@ -62,11 +62,12 @@ Done when every Mermaid block parses, which means `(cd /tmp/pr-<slug> && npx -y 
 
 ## 7. Publish
 
+Use the request and the contribution rules from step 1 to decide whether to publish.
+
 - **Body only.** Return the draft without pushing, uploading or posting.
-- **Human submission required.** Push your own branch only if authorized. Hand the submitter the branch, `body.md`, any local evidence and the platform command to open the PR. Leave submission and uploads to them.
 - **Publication allowed.** Push your own branch with `git push -u origin '<branch>'`. Use `--force-with-lease` only for an authorized rewrite. Upload evidence and create or update the PR with the platform file's commands. Open a draft when the user asks, recent PRs start as drafts or a check fails. Read back the published body and verify that links point to the intended assets and no local paths remain.
 
-In all cases, stop what the run started: worktrees, dev servers, containers, test data and saved login state.
+In either case, clean up what the run started, including worktrees, dev servers, containers, test data and saved login state.
 
 ## 8. Report
 

@@ -104,7 +104,7 @@ When a skill needs project facts, it reads them from a file at the repository ro
 
 ## Install
 
-Follow [retro-skills step 5](https://github.com/gurvancampion/skills/blob/main/skills/gurvan/retro-skills/SKILL.md#5-apply) to find and edit the source. Installers and sync jobs overwrite their copies.
+Edit the source repo, not the installed copy, since installers and sync jobs overwrite installed skills.
 
 Before overwriting an installed copy, diff it against the last version written, since the user may have edited it. Move the old version outside the skills folder so it does not load as a second skill. After installation, compare each intended target with the source revision, including linked references, templates and scripts.
 

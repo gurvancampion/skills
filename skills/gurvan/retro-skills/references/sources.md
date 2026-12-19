@@ -4,7 +4,7 @@ Where agent tools keep their sessions. Run on the machine or host that holds the
 
 | Tool | Sessions | List recent |
 |---|---|---|
-| Claude Code | `~/.claude/projects/<cwd with / and . as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/` | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
+| Claude Code | `~/.claude/projects/<cwd with / and . as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/`. Claude Code deletes inactive CLI transcripts after about 30 days by default. Check `cleanupPeriodDays` in `~/.claude/settings.json` for an override. | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
 | Cursor | `~/.cursor/projects/<workspace-slug>/agent-transcripts/`, as `<id>.jsonl`, `<id>/<id>.jsonl` or `<parent>/subagents/<child>.jsonl` | `ls -t` on those three globs |
 | Codex | `~/.codex/sessions/` and `~/.codex/archived_sessions/` | `find ~/.codex/sessions ~/.codex/archived_sessions -name 'rollout-*.jsonl'` where present. Filter by session date |
 | OpenCode | Local SQLite database (`~/.local/share/opencode/opencode.db`) or the CLI | `opencode session list` (current project only) and `opencode session export <id>`. For cross-project scans or large sessions where export truncates, inspect the database read-only. Check which tables hold messages in scope (`session` and `message`, `session_v2` and `session_message`, or both) |
