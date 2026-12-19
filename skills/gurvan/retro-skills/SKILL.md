@@ -55,7 +55,7 @@ Write each lesson as:
 
 For large scans, size batches and concurrency to the available context and quota. If delegating, give read-only readers this step, the rule from step 1 and only their batch. Save each result or "no lesson" by session ID as you go so an interrupted batch can resume.
 
-Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it.
+Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it. Compute every count in the report by script from per-session tags deduplicated by session ID, and say what was counted (seen, or read in full). Never add up counts from reader summaries.
 
 ## 3. Filter
 
