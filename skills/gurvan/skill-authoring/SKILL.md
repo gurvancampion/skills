@@ -2,7 +2,7 @@
 name: skill-authoring
 description: Use when creating or updating a skill. Sets its folder, frontmatter and body layout.
 metadata:
-  version: "2026.10.27"
+  version: "2026.12.19"
 ---
 
 # Skill: skill-authoring
@@ -104,13 +104,17 @@ When a skill needs project facts, it reads them from a file at the repository ro
 
 ## Install
 
-Before overwriting an installed copy, diff it against the last version written, since the user may have edited it. Move the old version outside the skills folder so it does not load as a second skill.
+Follow [retro-skills step 5](https://github.com/gurvancampion/skills/blob/main/skills/gurvan/retro-skills/SKILL.md#5-apply) to find and edit the source. Installers and sync jobs overwrite their copies.
+
+Before overwriting an installed copy, diff it against the last version written, since the user may have edited it. Move the old version outside the skills folder so it does not load as a second skill. After installation, compare each intended target with the source revision, including linked references, templates and scripts.
 
 ## Verify
 
 Done when every check holds:
 
 - `name` equals the folder name, every file except `CREDITS.md` is reachable through links starting from `SKILL.md`, every link resolves.
+- In a catalog, use the installer's parser on every skill's frontmatter and check for duplicate names. Test new scanners with a fixture they must reject.
+- Check reusable examples for private names, paths, identifiers and case data. Replace them with fictional values.
 - **Trigger.** From the description alone, three to five requests fire it (including a paraphrase) and two near misses do not.
 - **Cold read.** An agent with no prior context follows each step without guessing a path, tool or value.
 - **Real task.** One representative request runs with the skill. Each gap the agent showed becomes a fix.
