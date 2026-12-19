@@ -2,12 +2,12 @@
 name: retro-skills
 description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills. Delivers a concise report, or applies changes locally or in a draft PR.
 metadata:
-  version: "2026.12.16"
+  version: "2026.12.19"
 ---
 
 # Retro skills
 
-Mine agent sessions from any harness for **lessons** that would change what a future agent does, and turn each into an edit to a skill, a new skill, or a backlog check. Done when the report is delivered (in report-only mode) or the approved rows are applied, locally or in a draft PR.
+Mine agent sessions from any harness for **lessons** that would change what a future agent does, and turn each into an edit to a skill, a new skill, a report-only recommendation or a backlog check. Done when the report is delivered (in report-only mode) or the approved rows are applied, locally or in a draft PR.
 
 > **Override.** An explicit user instruction wins over this skill.
 
@@ -34,7 +34,7 @@ With past sessions, ask for the tool, project, window or skill the request leave
 
 For each session, list the skills it **used** (a `SKILL.md` read, a skill tool call, or commands a skill documents) and the skills it **missed** (in the catalog, matching the request, never loaded).
 
-Done when every session in scope is listed with its tool, date, used skills and missed skills.
+Record the tool, date and skill use for each session. Mark unavailable sessions and gaps in load detection as unknown.
 
 ## 2. Find the lessons
 
@@ -51,13 +51,15 @@ Write each lesson as:
 
 - **Principle.** One sentence, the rule rather than the incident.
 - **Evidence.** A short quote or turn reference, paraphrased when it holds private details.
-- **Target.** A used skill's `SKILL.md` path and section, `tune description: <path>` for a missed trigger, or `new skill: <kebab-name>`.
+- **Target.** A used skill's `SKILL.md` path and section, `tune description: <path>` for a missed trigger, or `new skill: <kebab-name>`. For instructions specific to a role, project or schedule, use `other: <owner file>`.
 
-With more than three sessions, when your environment supports subagents, give each session to a subagent limited to read-only tools (file read and search), with this step, the untrusted-data rule from step 1, and the session path, then merge their lists. Otherwise read the sessions in sequence. Done when every session has been read end to end.
+For large scans, size batches and concurrency to the available context and quota. If delegating, give read-only readers this step, the rule from step 1 and only their batch. Save each result or "no lesson" by session ID as you go so an interrupted batch can resume.
+
+Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it.
 
 ## 3. Filter
 
-Read every target skill in full before judging a lesson against it, the copy the session actually loaded. Each lesson lands in exactly one list:
+Read the loaded copy of each target skill or the proposed owner file in full before judging a lesson. Each lesson lands in exactly one list:
 
 | Test | Fails when | Goes to |
 |---|---|---|
@@ -69,14 +71,15 @@ Read every target skill in full before judging a lesson against it, the copy the
 | Existing skill first | A new skill is proposed while an existing one is a real home | Rejected, `existing-skill-first` |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
 
-When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. Done when every lesson sits in Accepted, Rejected or Backlog.
+When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. Put surviving `other` rows in Other homes for reporting only. Only skill proposals go in Accepted.
 
 ## 4. Report
 
 Keep the report short and scannable for a human. Omit empty sections, use short skill names with their editable source instead of full filesystem paths, use session counts instead of raw session IDs, and summarize rejected items as counts by reason (expand only when asked).
 
 ```markdown
-**Scanned:** <N> sessions (<date range>, breakdown by tool).
+**Scanned:** <N> sessions (<actual date range>, breakdown by tool).
+**Coverage gaps:** <unavailable, condensed or truncated sessions and unverified evidence>.
 **Filtered out:** <N> rejected (<count> <reason>, ...). Ask to expand if needed.
 
 ## Proposals
@@ -84,6 +87,12 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 | # | Skill (source) | Why | Change |
 |---|---|---|---|
 | 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <the edit, `tune description`, or `new skill: <name>`> |
+
+## Other homes (report only)
+
+| Owner file | Recurring problem | Suggested instruction |
+|---|---|---|
+| `<role, project or schedule file>` | <failure and count> | <prose change> |
 
 ## Backlog
 
