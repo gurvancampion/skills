@@ -59,7 +59,7 @@ Reconcile notes with the session list by ID. Record reading depth separately bec
 
 ## 3. Filter
 
-Read the loaded copy of each target skill or the proposed owner file in full before judging a lesson. Each lesson lands in exactly one list:
+Read the current editable source of each target skill or proposed owner file in full (the installed copy when there is no source) before judging a lesson. The copy a session loaded decides only whether the skill was used or missed. When the target changed after the newest evidence session (`git log -1 --format=%cs -- <file>` in the source repo, or its `metadata.version`), read that change and keep the lesson only if the gap survives it or a later session still shows it. Each lesson lands in exactly one list:
 
 | Test | Fails when | Goes to |
 |---|---|---|
@@ -70,6 +70,10 @@ Read the loaded copy of each target skill or the proposed owner file in full bef
 | In scope | An existing target skill was neither used nor missed in the session | Rejected, `skill-not-used` |
 | Existing skill first | A new skill is proposed while an existing one is a real home | Rejected, `existing-skill-first` |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
+
+For each Accepted row, quote the target's closest existing sentence with its section, or write `none after a full read`. A grep hit or a truncated output only locates text. It never shows that the target lacks it.
+
+When a lesson rests on how a tool, script, service or installed copy behaves, check the current one read-only before accepting it: its source, `--help`, a status call, a unit's state, or a diff of the installed copy against its source. Intended behaviour, such as a report-only job or an active cleanup timer, is not a gap.
 
 When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
 
@@ -84,9 +88,9 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 
 ## Proposals
 
-| # | Skill (source) | Why | Change |
-|---|---|---|---|
-| 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <the edit, `tune description`, or `new skill: <name>`> |
+| # | Skill (source) | Why | Closest existing text | Change |
+|---|---|---|---|---|
+| 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <§ and short quote, or `none`> | <the edit, `tune description`, or `new skill: <name>`> |
 
 ## `AGENTS.md`, prompts & config (report only)
 
