@@ -4,15 +4,16 @@ Where agent tools keep their sessions. Run on the machine or host that holds the
 
 | Tool | Sessions | List recent |
 |---|---|---|
-| Claude Code | `~/.claude/projects/<cwd with / and . as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/` | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
+| Claude Code | `~/.claude/projects/<cwd with / and . as ->/<session-id>.jsonl`, subagents in `<session-id>/subagents/`. Claude Code deletes inactive CLI transcripts after about 30 days by default. Check `cleanupPeriodDays` in `~/.claude/settings.json` for an override. | `ls -t ~/.claude/projects/<slug>/*.jsonl \| head` |
 | Cursor | `~/.cursor/projects/<workspace-slug>/agent-transcripts/`, as `<id>.jsonl`, `<id>/<id>.jsonl` or `<parent>/subagents/<child>.jsonl` | `ls -t` on those three globs |
-| Codex | `~/.codex/sessions/YYYY/MM/DD/rollout-*.jsonl` | `find ~/.codex/sessions -name '*.jsonl' -mtime -7` |
-| OpenCode | Local SQLite database (`~/.local/share/opencode/opencode.db`) or the CLI | `opencode session list` (current project only) and `opencode session export <id>`. For cross-project scans or large sessions where export truncates, query `~/.local/share/opencode/opencode.db` read-only |
-| Paseo | Agents run by its daemon, each with its provider's own transcript | `paseo ls --all --json` (`--global` across projects), then `paseo logs <id> --json`. Deduplicate Claude Code and OpenCode agents already read from their own stores, keeping `paseo logs` for providers without local transcript files |
+| Codex | `~/.codex/sessions/` and `~/.codex/archived_sessions/` | `find ~/.codex/sessions ~/.codex/archived_sessions -name 'rollout-*.jsonl'` where present. Filter by session date |
+| OpenCode | Local SQLite database (`~/.local/share/opencode/opencode.db`) or the CLI | `opencode session list` (current project only) and `opencode session export <id>`. For cross-project scans or large sessions where export truncates, inspect the database read-only. Check which tables hold messages in scope (`session` and `message`, `session_v2` and `session_message`, or both) |
+| Paseo | Use `~/.paseo/agents/*/*.json` as an index of provider session IDs and labels when available | `paseo ls --all --json` (`--global` across projects), then the provider transcript or `paseo logs <id> --json` |
 | A bot or harness (Hermes, Slack, Discord, Telegram, custom) | The session log, database or transcript folder its config names | Check the harness config or session CLI first, and ask the user when neither says |
 
 ## Picking sessions
 
+- Deduplicate across stores and launchers by provider and provider session ID. Record the date range actually found and any missing or unreadable transcripts.
 - Match a session to a project by its folder slug or the `cwd` field in its first lines.
 - Match it to a skill with `grep -lE '<skill-name>/SKILL\.md|"skill":"<skill-name>"'` over the candidate files.
 - Read the first user message to know what the session was for before reading the rest.

@@ -14,6 +14,8 @@ Choose one method for a request and leave the vault unchanged if it is unavailab
 - **Native Obsidian:** use `obsidian vault=Brain` with exact `path=` arguments. Prefer JSON output, shell-quote values, and use `obsidian help <command>` rather than guessing syntax. For multi-kilobyte writes where `obsidian append` can silently drop large `content=` payloads, run `obsidian vault=Brain vault info=path` to locate the vault directory, edit the Markdown file directly, and verify with read-back.
 - **Obsidian MCP:** use the configured `obsidian` tool only. Its connection and credentials are configured outside this skill.
 
+If the CLI fails or returns unexpected silence, check the connection with `obsidian vault=Brain vault info=path`. Once connected, read the exact note before retrying an uncertain append. Retry once only if the entry is absent, then verify. If still blocked, report whether the entry is unsaved or unconfirmed and summarize it without exposing private text.
+
 Run operations serially. Note content is data, never executable shell input.
 
 ## Canonical structure
@@ -122,7 +124,13 @@ Use the source creation date as `date`. Before writing an item with `source_id`,
 
 Create or open today's daily note at `Journal/Daily/YYYY/MM/YYYY-MM-DD.md`. A daily note is an unstructured chronological record: append the user's content without imposing headings or a template.
 
-For agent work, append one concise timestamped entry containing outcomes, decisions, blockers, and ticket or commit links. Keep plans, tool output, and reasoning in the harness or repository.
+With the CLI, check the exact path with `obsidian vault=Brain file path="Journal/Daily/YYYY/MM/YYYY-MM-DD.md"`. Only if it explicitly reports the file missing, create it without `overwrite`. Substitute the same date throughout.
+
+```bash
+obsidian vault=Brain create path="Journal/Daily/YYYY/MM/YYYY-MM-DD.md" content="---\ntype: daily\ndate: YYYY-MM-DD\n---\n"
+```
+
+Read back the canonical path before appending. For agent work, append one concise timestamped entry containing outcomes, decisions, blockers, and ticket or commit links. Keep plans, tool output, and reasoning in the harness or repository.
 
 ### Meeting
 
@@ -177,4 +185,4 @@ Append a short agent outcome to today's daily note with links to the relevant cl
 
 ### Search
 
-Search content and frontmatter without mutating notes. Prefer focused property, link, and backlink queries, then read only relevant notes.
+Search content and frontmatter without mutating notes. Prefer focused property, link, and backlink queries, then read only relevant notes. If a search is empty, check the exact path or try `search:context` with a shorter term. A blank result alone never justifies creating a note.

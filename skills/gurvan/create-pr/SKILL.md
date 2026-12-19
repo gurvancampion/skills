@@ -1,15 +1,15 @@
 ---
 name: create-pr
-description: Use when creating or updating a pull request or merge request (PR or MR), attaching screenshots or evidence, addressing review comments, or rebasing and restacking a PR branch. Writes a concise description with diagrams and before/after evidence.
+description: Use when drafting a PR or MR description, creating or updating a pull request or merge request, attaching screenshots or evidence, addressing review comments, or rebasing and restacking a PR branch. Writes a concise description with diagrams and before/after evidence.
 metadata:
-  version: "2026.12.18"
+  version: "2026.12.19"
 ---
 
 # Create a PR
 
-A reviewer understands the change from the description alone: what changed and why, a compact visual of the behaviour that moved, and evidence that it works. Done when the PR is published and step 8's report is given. Work files live in `/tmp/pr-<slug>/`, where `<slug>` is the head branch name with every character outside `A-Za-z0-9._-` replaced by `-`.
+A reviewer understands the change from the description alone: what changed and why, a compact visual of the behaviour that moved, and evidence that it works. For a body-only request, draft the description without changing the branch or publishing. Finish with the draft or published PR and the report in step 8. Work files live in `/tmp/pr-<slug>/`, where `<slug>` is the head branch name with every character outside `A-Za-z0-9._-` replaced by `-`.
 
-> **Prerequisite.** The platform's CLI, logged in. The remote's host (`git remote get-url origin`) tells the platform. Read its file, [github](references/github.md) or [gitlab](references/gitlab.md), for every platform command below. On another platform, use its own CLI or API for the same operations. When the CLI is missing or logged out, tell the user and stop.
+> **Prerequisite.** For platform operations, use the platform's CLI, logged in. The remote's host (`git remote get-url origin`) tells the platform. Read its file, [github](references/github.md) or [gitlab](references/gitlab.md), for every platform command below. On another platform, use its own CLI or API for the same operations. When a required CLI is missing or logged out, tell the user and stop.
 
 > **Override.** An explicit user instruction wins over this skill.
 
@@ -17,10 +17,13 @@ A reviewer understands the change from the description alone: what changed and w
 
 ## 1. Read the conventions
 
+Before any write, check the contribution rules and the user's scope. For body-only work, use the supplied diff or read the branch as it stands. Skip commits, rewrites and all remote writes throughout.
+
 | Need | Where |
 |------|-------|
 | Target branch | The user's request, then the repository's default branch |
-| Existing PR and its author | The open PR for the head branch. An open PR is updated in step 7. When its author is not the logged-in user, the branch is someone else's, so steps 3, 5 and 7 add, rewrite and push no commit on it |
+| Existing PR and its author | The open PR for the head branch. Update an open PR only when publication is allowed. When its author is not the logged-in user, the branch is someone else's, so steps 3, 5 and 7 add, rewrite and push no commit on it |
+| Who may push or open the PR, AI disclosure, required evidence and body checks | `CONTRIBUTING.md`, `AGENTS.md` and the PR template |
 | Description headings | The repository's PR template |
 | Language, title format, ticket key, labels | `AGENTS.md`, `CONTRIBUTING.md` |
 | How to run and log in to the app | The project's verification skill, then `AGENTS.md` and `README.md`. When they do not say enough to run it from a worktree, ask the user which env files to reuse, which services to start and how to log in |
@@ -53,17 +56,22 @@ On your own branch, read [commits](references/commits.md) before pushing. Done w
 
 Read [body](references/body.md) for the sections and [diagrams](references/diagrams.md) for the Summary visual. Write it to `/tmp/pr-<slug>/body.md`, referencing captures by their local paths. When updating, keep the author's content and check each of its claims against the diff and your evidence. When the `unslop` skill is available, run it over the title and the description. When it cannot be invoked, read its `SKILL.md` and apply it.
 
+Check the draft against the disclosure and evidence requirements. Run a repository body checker on `body.md` only when permitted. Before upload, read the outgoing text and logs, view every image and watch every video. Remove sensitive data and keep local paths only where the uploader will replace them.
+
 Done when every Mermaid block parses, which means `(cd /tmp/pr-<slug> && npx -y @mermaid-js/mermaid-cli@11 -i body.md -o mermaid.md)` exits 0. Running it inside `/tmp/pr-<slug>` keeps generated `mermaid-*.svg` files out of the repository working tree. It renders with a headless Chrome. When it cannot download one, pass `-p <file>` holding `{"executablePath": "<path to chrome>"}`.
 
 ## 7. Publish
 
-Publish without waiting for approval. Push your own branch with `git push -u origin <branch>`, adding `--force-with-lease` after a rewrite. Then upload the evidence and create or update the PR with the platform file's commands. Open it as a draft when the user asks, when the repository's recent PRs start as drafts, or when a check is known to fail.
+Use the request and the contribution rules from step 1 to decide whether to publish.
 
-Then stop what the run started: worktrees, dev servers, containers, test data and saved login state.
+- **Body only.** Return the draft without pushing, uploading or posting.
+- **Publication allowed.** Push your own branch with `git push -u origin '<branch>'`. Use `--force-with-lease` only for an authorized rewrite. Upload evidence and create or update the PR with the platform file's commands. Open a draft when the user asks, recent PRs start as drafts or a check fails. Read back the published body and verify that links point to the intended assets and no local paths remain.
+
+In either case, clean up what the run started, including worktrees, dev servers, containers, test data and saved login state.
 
 ## 8. Report
 
-Give the PR URL, the backup branch to delete once the PR merges, the choices made without the user, what is left for the user to fill in, and anything that stays changed, such as applied migrations. When you had to ask the user anything, show the lines that would answer it next time and offer to add them to `AGENTS.md`.
+Give the PR URL or draft handoff, any backup branch to delete once the PR merges, the choices made without the user, what is left for the user to fill in, and anything that stays changed, such as applied migrations. When you had to ask the user anything, show the lines that would answer it next time and offer to add them to `AGENTS.md`.
 
 ## Rules
 

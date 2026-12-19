@@ -14,7 +14,8 @@ skills/
 │                 # maintain-formal-verification-skill, reflect, statechart, unslop (cursor/plugins), ketchup (backnotprop/pstack)
 ├── context7/     # find-docs
 ├── ponytail/     # ponytail-review
-└── comfy-cli/    # comfy, comfy-custom-nodes, comfy-debug, comfy-director, comfy-relay
+├── comfy-cli/    # comfy, comfy-custom-nodes, comfy-debug, comfy-director, comfy-relay
+└── hermes-agent/ # himalaya
 ```
 
 ### Hand-written
@@ -30,7 +31,7 @@ skills/
 
 ### Synced from upstream
 
-Each synced skill carries its upstream `LICENSE.md` and a `SOURCE.md` with the repository, path and pinned commit. The ComfyUI skills come from comfy-cli (GPL-3.0) and should match the installed CLI (`comfy --version`). The pstack `statechart` skill runs a TypeScript command with Node.js 22.18+, Bun 1.1.5+ or Deno 2+, and installs Java and the TLA+ checker (TLC) through [mise](https://mise.jdx.dev) on its first run.
+Each synced skill carries its upstream `LICENSE.md` and a `SOURCE.md` with the repository, path and pinned commit. The [Himalaya skill](skills/hermes-agent/himalaya) comes from NousResearch/hermes-agent (MIT) and requires the `himalaya` CLI. The ComfyUI skills come from comfy-cli (GPL-3.0) and should match the installed CLI (`comfy --version`). The pstack `statechart` skill runs a TypeScript command with Node.js 22.18+, Bun 1.1.5+ or Deno 2+, and installs Java and the TLA+ checker (TLC) through [mise](https://mise.jdx.dev) on its first run.
 
 ## Install
 

@@ -2,7 +2,7 @@
 name: review-pr
 description: Use when reviewing an open GitLab MR or GitHub PR (by URL, number, or current branch) with open-code-review (ocr) in delegation mode and optional ponytail-review checks, then drafting and publishing inline comments after approval.
 metadata:
-  version: "2026.12.18"
+  version: "2026.12.19"
 ---
 
 # Review a PR
@@ -49,7 +49,7 @@ Use `ocr` in delegation mode as the main review engine, then check connected cod
 
    `ocr delegate preview --format json` returns `.reviewable_files[].path` and `.excluded_files`. `ocr delegate rule --format json` groups results under `.groups[]`, each with `pattern`, `files` and `rule`. Apply every returned per-file rule, skipping checks the repository's linter or typechecker already enforces. Inspect `excluded_files` as well so changed tests, migrations, configs and docs stay in scope for step 3.2 (OCR excludes tests and Markdown by default).
 2. **Connected-code quality and conventions.** If `ponytail-review` is installed, invoke it for this pass. Otherwise perform these checks directly. Read the full diff, then trace callers, callees, schemas, migrations, UI components and tests inside the head checkout. Discover the repository's conventions from `AGENTS.md`, `CONTRIBUTING.md`, ADRs and any standards docs they link to, and check them alongside the PR description or linked issue to catch convention breaches and scope drift. State the assumed load from the repository, verify each finding against a concrete input or execution path, and check bugs, risk, scale, missing tests, speed and lean simplifications. For risky boundary changes, state the load-bearing safety fact and whether it is proven or unproven.
-3. **Report coverage and findings.** Present the full review report in the conversation, including `ocr --version`, file coverage (every changed path marked reviewed or skipped with a reason), and `Not checked` next to the CI status from step 1.
+3. **Report coverage and findings.** For each finding, cite the observed failure and its source or explain the inference from code. Present the full review report in the conversation, including `ocr --version`, file coverage (every changed path marked reviewed or skipped with a reason), and `Not checked` next to the CI status from step 1.
 
 Done when every changed path is accounted for, every finding is verified against `<head_sha>`, and the review report is shown to the user.
 
@@ -57,7 +57,7 @@ Done when every changed path is accounted for, every finding is verified against
 
 Draft the review comments right after the review report, using the review language from step 1. When the review finds nothing to flag, skip drafting and move to step 6.
 
-1. **Deduplicate against existing threads.** Skip findings another reviewer already covered completely. When your review adds a concrete missing detail or fix to an existing thread, draft a reply to that thread ID instead of opening a duplicate thread. On a follow-up review, if a resolved thread's bug still applies on `<head_sha>`, draft a reply with evidence and note that it should be reopened.
+1. **Deduplicate against existing threads.** Skip findings another reviewer already covered completely. When your review adds a concrete missing detail or fix to an existing thread, draft a reply to that thread ID instead of opening a duplicate thread. Before raising an issue again, read intervening commits and owner decisions. Respect deliberate changes. If intent is unclear, ask once. Propose reopening only with evidence that the current head still violates the agreed behaviour.
 2. **Verify every anchor line.** Inspect `git --no-pager diff --no-ext-diff --no-textconv --no-color -U3 <base>...<head_sha>` and confirm every inline comment targets a line present in the diff (new-side line, removed-side old-line or file-level comment when no hunk line fits).
 3. **Stay inline.** Draft only inline diff comments and replies to existing threads. Leave out general top-level summary comments unless the user asks for one or a blocking issue cannot attach to any changed file.
 4. **Format concisely.** State the concrete problem and minimal fix for each must-fix and should-fix item without a prefix. Start every nice-to-have or optional comment with `Suggestion :` in French or `Suggestion:` in English. Run the `unslop` skill over every drafted comment when installed, or read its `SKILL.md` when it cannot be invoked. Without `unslop`, keep every comment concise and plain, with no AI filler.
