@@ -63,7 +63,7 @@ Read the current editable source of each target skill or proposed owner file in 
 
 | Test | Fails when | Goes to |
 |---|---|---|
-| Durable | It will not hold in 6 months: commit SHAs, version numbers, counts, dates, current file paths | Rejected, `drifts` |
+| Durable | It will not hold in 6 months: commit SHAs, version numbers, counts, dates, current file paths. A default that may change passes when the row also says where to check its current value | Rejected, `drifts` |
 | Decision-changing | A future agent would read it and act the same | Rejected, `no-op` |
 | Recurring | It happened once and is unlikely to recur | Rejected, `one-off` |
 | Not covered | The target already says it clearly | Rejected, `already-covered` |
