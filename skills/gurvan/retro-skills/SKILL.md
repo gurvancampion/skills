@@ -118,7 +118,7 @@ Find the **editable source** of each target first. `readlink -f` on an installed
 - An installer-managed copy, such as `~/.agents/skills/` from `npx skills add`, a plugin cache (`plugins/cache/`) or `node_modules/`.
 - A synced copy holding a `SOURCE.md`.
 
-Edit the source repo the user names, or ask which one. A synced or third-party skill whose source the user does not own stays a report row for the user to take upstream by hand.
+Edit the source repo the user names, or ask which one. A synced or third-party skill whose source the user does not own stays a report row for the user to take upstream by hand. Give that row a local lever when one exists: a pin or check in the user's sync job, an `other` row for the brief, role or `AGENTS.md` that invokes or corrects the skill, or a Backlog script.
 
 Before editing, run the `already-covered` test again against the source file, since it may have changed since the session ran, and move a covered row to Rejected.
 
