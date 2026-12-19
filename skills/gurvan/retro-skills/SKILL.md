@@ -68,12 +68,14 @@ Read the current editable source of each target skill or proposed owner file in 
 | Recurring | It happened once and is unlikely to recur | Rejected, `one-off` |
 | Not covered | The target already says it clearly | Rejected, `already-covered` |
 | In scope | An existing target skill was neither used nor missed in the session | Rejected, `skill-not-used` |
-| Existing skill first | A new skill is proposed while an existing one is a real home | Rejected, `existing-skill-first` |
+| Existing home first | A new skill or section is proposed while something already carries it: an existing skill, a third-party skill the catalog can sync, a project script or doc, a role prompt, or an open PR or unmerged branch | Rejected, `existing-home-first`, naming that home |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
 
 For each Accepted row, quote the target's closest existing sentence with its section, or write `none after a full read`. A grep hit or a truncated output only locates text. It never shows that the target lacks it.
 
 When a lesson rests on how a tool, script, service or installed copy behaves, check the current one read-only before accepting it: its source, `--help`, a status call, a unit's state, or a diff of the installed copy against its source. Intended behaviour, such as a report-only job or an active cleanup timer, is not a gap.
+
+Before proposing a new skill, search the other harness skill folders and upstream source checkouts on the machine, `git log --all` and the open PRs of the target repo, and the project's scripts and docs.
 
 When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
 
