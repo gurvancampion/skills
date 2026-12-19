@@ -122,7 +122,7 @@ Edit the source repo the user names, or ask which one. A synced or third-party s
 
 Before editing, run the `already-covered` test again against the source file, since it may have changed since the session ran, and move a covered row to Rejected.
 
-Apply each row by size. A line, a bullet or a description goes in directly. A new section, a new skill or a rewrite goes through `skill-authoring`, or the environment's own skill-creation skill, with the row and its evidence as input. With neither installed, match the layout of the target repo's existing skills, and mention that the user can install one, such as `skill-creator` from `anthropics/skills` on GitHub.
+Apply each row by size. A line, a bullet or a description goes in directly. A new section, a new skill or a rewrite goes through `skill-authoring`, or the environment's own skill-creation skill, with the row and its evidence as input. With neither installed, match the layout of the target repo's existing skills, and mention that the user can install one, such as `skill-creator` from `anthropics/skills` on GitHub. Write each edit so it stands alone. Restate a shared rule in one sentence instead of linking into another skill's section.
 
 **Report-only delivery.** Deliver the report from step 4 and stop without editing files or opening a PR.
 
