@@ -1,6 +1,6 @@
 ---
 name: retro-skills
-description: Use when running a skill retro on this conversation or past agent transcripts, or applying the approved rows of an earlier retro or skill-audit report, to suggest skill edits, description fixes for missed triggers, or new skills. Delivers a concise report, or applies changes locally or in a draft PR.
+description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills, or when applying proposals from an earlier retro or skill audit report. Delivers a concise report, or applies changes locally or in a draft PR.
 metadata:
   version: "2026.12.19"
 ---
@@ -55,11 +55,11 @@ Write each lesson as:
 
 For large scans, size batches and concurrency to the available context and quota. If delegating, give read-only readers this step, the rule from step 1 and only their batch. Save each result or "no lesson" by session ID as you go so an interrupted batch can resume.
 
-Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it. Compute every count in the report by script from per-session tags deduplicated by session ID, and say what was counted (seen, or read in full). Never add up counts from reader summaries.
+Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it. Count from that reconciled list, never by adding up reader summaries.
 
 ## 3. Filter
 
-Read the current editable source of each target skill or proposed owner file in full (the installed copy when there is no source) before judging a lesson. The copy a session loaded decides only whether the skill was used or missed. When the target changed after the newest evidence session (`git log -1 --format=%cs -- <file>` in the source repo, or its `metadata.version`), read that change and keep the lesson only if the gap survives it or a later session still shows it. Each lesson lands in exactly one list:
+Read the current editable source of each target skill or proposed owner file in full (the installed copy when there is no source) before judging a lesson. The copy a session loaded decides only whether the skill was used or missed. When the target changed after the newest evidence session, keep the lesson only if the gap survives that change. Each lesson lands in exactly one list:
 
 | Test | Fails when | Goes to |
 |---|---|---|
@@ -69,19 +69,16 @@ Read the current editable source of each target skill or proposed owner file in 
 | Not covered | The target already says it clearly | Rejected, `already-covered` |
 | In scope | An existing target skill was neither used nor missed in the session | Rejected, `skill-not-used` |
 | Existing home first | A new skill or section is proposed while something already carries it: an existing skill, a third-party skill the catalog can sync, a project script or doc, a role prompt, or an open PR or unmerged branch | Rejected, `existing-home-first`, naming that home |
+| No conflict | It would override an exception or a safety ban the target states | Rejected, `conflicts`, unless reframed to fit |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
 
-For each Accepted row, quote the target's closest existing sentence with its section, or write `none after a full read`. A grep hit or a truncated output only locates text. It never shows that the target lacks it.
+For each Accepted row, note the target's closest existing sentence with its section, or `none after a full read`. A grep hit or a truncated output only locates text. It never shows that the target lacks it.
 
-When a lesson rests on how a tool, script, service or installed copy behaves, check the current one read-only before accepting it: its source, `--help`, a status call, a unit's state, or a diff of the installed copy against its source. Intended behaviour, such as a report-only job or an active cleanup timer, is not a gap.
+When a lesson rests on how a tool, script or service behaves, check its current behaviour read-only (source, docs or `--help`) before accepting it. Intended behaviour is not a gap.
 
-Before proposing a new skill, search the other harness skill folders and upstream source checkouts on the machine, `git log --all` and the open PRs of the target repo, and the project's scripts and docs.
+When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. When the skill sets `disable-model-invocation: true`, or did when the session ran, no description change helps. Make it an `other` row for the brief, role or `AGENTS.md` that should invoke the skill, or ask whether to allow model invocation. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
 
-Before accepting a change, list the rules in the target that it touches. Reframe a change that would override an authorized exception or a safety ban, or reject it as `conflicts`.
-
-When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed, unless the skill's frontmatter sets `disable-model-invocation: true` (or the period's copy did). No description change helps then. Name the skill in the brief, role or `AGENTS.md` that should invoke it as an `other` row, or ask whether to allow model invocation. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
-
-When readers did the first pass, or more than about 20 rows are Accepted, give the Accepted rows to one independent, read-only reviewer in a fresh context, from another model family when one is available, with this step's tests and each row's closest-text quote. Apply its verdicts before step 4 and report how many rows it changed.
+When more than about 20 rows are Accepted and the harness can delegate, give them to one read-only reviewer in a fresh context with this step's tests. Move the rows it refutes to Rejected and count them in **Filtered out**.
 
 ## 4. Report
 
@@ -94,9 +91,9 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 
 ## Proposals
 
-| # | Skill (source) | Why | Closest existing text | Change |
-|---|---|---|---|---|
-| 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <§ and short quote, or `none`> | <the edit, `tune description`, or `new skill: <name>`> |
+| # | Skill (source) | Why | Change |
+|---|---|---|---|
+| 1 | `<name>` (`<repo or local>`) | <failure seen, with session count> | <the edit, `tune description`, or `new skill: <name>`> |
 
 ## `AGENTS.md`, prompts & config (report only)
 
@@ -111,18 +108,18 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 
 ## 5. Apply
 
-When the request applies rows from an earlier report, start here with that report's approved rows as the Accepted list, and run the step 3 tests again on each before editing.
+When the request applies proposals from an earlier report, start here with the rows the user approved as the Accepted list.
 
 Find the **editable source** of each target first. `readlink -f` on an installed skill shows the repo behind a symlink. These are read-only copies that the next install, update or sync overwrites, never the place to edit:
 
 - An installer-managed copy, such as `~/.agents/skills/` from `npx skills add`, a plugin cache (`plugins/cache/`) or `node_modules/`.
 - A synced copy holding a `SOURCE.md`.
 
-Edit the source repo the user names, or ask which one. A synced or third-party skill whose source the user does not own stays a report row for the user to take upstream by hand. Give that row a local lever when one exists: a pin or check in the user's sync job, an `other` row for the brief, role or `AGENTS.md` that invokes or corrects the skill, or a Backlog script.
+Edit the source repo the user names, or ask which one. A synced or third-party skill whose source the user does not own stays a report row for the user to take upstream by hand.
 
 Before editing, run the `already-covered` test again against the source file, since it may have changed since the session ran, and move a covered row to Rejected.
 
-Apply each row by size. A line, a bullet or a description goes in directly. A new section, a new skill or a rewrite goes through `skill-authoring`, or the environment's own skill-creation skill, with the row and its evidence as input. With neither installed, match the layout of the target repo's existing skills, and mention that the user can install one, such as `skill-creator` from `anthropics/skills` on GitHub. Write each edit so it stands alone. Restate a shared rule in one sentence instead of linking into another skill's section.
+Apply each row by size. A line, a bullet or a description goes in directly. A new section, a new skill or a rewrite goes through `skill-authoring`, or the environment's own skill-creation skill, with the row and its evidence as input. With neither installed, match the layout of the target repo's existing skills, and mention that the user can install one, such as `skill-creator` from `anthropics/skills` on GitHub.
 
 **Report-only delivery.** Deliver the report from step 4 and stop without editing files or opening a PR.
 
@@ -141,4 +138,4 @@ After applying approved rows (or when finishing a PR run), return only the secti
 - Edits applied: skill name and path, one line each.
 - New skills: path, one line each.
 - Backlog filed: item and tracker link, when filed.
-- Draft PR URL and any choice made without the user.
+- Draft PR URL(s) and any choice made without the user.
