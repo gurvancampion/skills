@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/upstash/context7
 - Path: `skills/find-docs`
-- Commit: `bd79dd99ee929d0dacd0265d69255c8955529b11`
+- Commit: `c06841ef69327d3007203e249266ce7597d96f79`
