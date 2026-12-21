@@ -15,6 +15,6 @@ Where agent tools keep their sessions. Run on the machine or host that holds the
 
 - Deduplicate across stores and launchers by provider and provider session ID. Record the date range actually found and any missing or unreadable transcripts.
 - Match a session to a project by its folder slug or the `cwd` field in its first lines.
-- Match it to a skill with `grep -lE '<skill-name>/SKILL\.md|"skill":"<skill-name>"'` over the candidate files.
+- Match it to a skill by how it was loaded, never by a grep over the whole file: a skill tool call naming it, a read of `<skill-name>/SKILL.md` in a tool call's arguments, or a slash command in a user message. Some harnesses (Codex among them) list every installed skill's path in the system or developer message, so a whole-file grep matches every session.
 - Read the first user message to know what the session was for before reading the rest.
 - **Large JSONL files.** Extract the user and assistant text and the tool calls with `jq`, and skip base64 blobs and file dumps.

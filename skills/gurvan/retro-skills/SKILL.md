@@ -1,6 +1,6 @@
 ---
 name: retro-skills
-description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills. Delivers a concise report, or applies changes locally or in a draft PR.
+description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills, or when applying proposals from an earlier retro or skill audit report. Delivers a concise report, or applies changes locally or in a draft PR.
 metadata:
   version: "2026.12.19"
 ---
@@ -55,23 +55,30 @@ Write each lesson as:
 
 For large scans, size batches and concurrency to the available context and quota. If delegating, give read-only readers this step, the rule from step 1 and only their batch. Save each result or "no lesson" by session ID as you go so an interrupted batch can resume.
 
-Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it.
+Reconcile notes with the session list by ID. Record reading depth separately because an ID alone cannot establish a full read. Flag digests, truncation and gaps, and verify key evidence against full transcripts before relying on it. Count from that reconciled list, never by adding up reader summaries.
 
 ## 3. Filter
 
-Read the loaded copy of each target skill or the proposed owner file in full before judging a lesson. Each lesson lands in exactly one list:
+Read the current editable source of each target skill or proposed owner file in full (the installed copy when there is no source) before judging a lesson. The copy a session loaded decides only whether the skill was used or missed. When the target changed after the newest evidence session, keep the lesson only if the gap survives that change. Each lesson lands in exactly one list:
 
 | Test | Fails when | Goes to |
 |---|---|---|
-| Durable | It will not hold in 6 months: commit SHAs, version numbers, counts, dates, current file paths | Rejected, `drifts` |
+| Durable | It will not hold in 6 months: commit SHAs, version numbers, counts, dates, current file paths. A default that may change passes when the row also says where to check its current value | Rejected, `drifts` |
 | Decision-changing | A future agent would read it and act the same | Rejected, `no-op` |
 | Recurring | It happened once and is unlikely to recur | Rejected, `one-off` |
 | Not covered | The target already says it clearly | Rejected, `already-covered` |
 | In scope | An existing target skill was neither used nor missed in the session | Rejected, `skill-not-used` |
-| Existing skill first | A new skill is proposed while an existing one is a real home | Rejected, `existing-skill-first` |
+| Existing home first | A new skill or section is proposed while something already carries it: an existing skill, a third-party skill the catalog can sync, a project script or doc, a role prompt, or an open PR or unmerged branch | Rejected, `existing-home-first`, naming that home |
+| No conflict | It would override an exception or a safety ban the target states | Rejected, `conflicts`, unless reframed to fit |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
 
-When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
+For each Accepted row, note the target's closest existing sentence with its section, or `none after a full read`. A grep hit or a truncated output only locates text. It never shows that the target lacks it.
+
+When a lesson rests on how a tool, script or service behaves, check its current behaviour read-only (source, docs or `--help`) before accepting it. Intended behaviour is not a gap.
+
+When the target says it but the guidance is buried or weakly worded, accept a wording or placement fix rather than a second copy. A missed trigger becomes a description fix that adds the words the user typed. When the skill sets `disable-model-invocation: true`, or did when the session ran, no description change helps. Make it an `other` row for the brief, role or `AGENTS.md` that should invoke the skill, or ask whether to allow model invocation. List surviving `other` rows under **`AGENTS.md`, prompts & config (report only)**. Only skill proposals go in Accepted.
+
+When more than about 20 rows are Accepted and the harness can delegate, give them to one read-only reviewer in a fresh context with this step's tests. Move the rows it refutes to Rejected and count them in **Filtered out**.
 
 ## 4. Report
 
@@ -101,6 +108,8 @@ Keep the report short and scannable for a human. Omit empty sections, use short 
 
 ## 5. Apply
 
+When the request applies proposals from an earlier report, start here with the rows the user approved as the Accepted list.
+
 Find the **editable source** of each target first. `readlink -f` on an installed skill shows the repo behind a symlink. These are read-only copies that the next install, update or sync overwrites, never the place to edit:
 
 - An installer-managed copy, such as `~/.agents/skills/` from `npx skills add`, a plugin cache (`plugins/cache/`) or `node_modules/`.
@@ -129,4 +138,4 @@ After applying approved rows (or when finishing a PR run), return only the secti
 - Edits applied: skill name and path, one line each.
 - New skills: path, one line each.
 - Backlog filed: item and tracker link, when filed.
-- Draft PR URL and any choice made without the user.
+- Draft PR URL(s) and any choice made without the user.
