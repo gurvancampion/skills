@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/Comfy-Org/comfy-cli
 - Path: `comfy_cli/skills/comfy-relay`
-- Commit: `0e3f6ead5e0037c679c87a90b0dba7bcb97dcbe1`
+- Commit: `89027955d2c99d8d29aecb65f1e92c49f53e0e53`

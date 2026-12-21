@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/mattpocock/skills
 - Path: `skills/productivity/handoff`
-- Commit: `7dd7987c1ed67ba8703b93955830fc755546ec21`
+- Commit: `6634aff3416b6cd9cc6ac825ab68349096ff35eb`
