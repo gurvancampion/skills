@@ -26,3 +26,7 @@
 	path = sources/hermes-agent
 	url = https://github.com/NousResearch/hermes-agent.git
 	shallow = true
+[submodule "sources/antfu"]
+	path = sources/antfu
+	url = https://github.com/antfu/skills.git
+	shallow = true

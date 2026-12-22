@@ -12,6 +12,7 @@ skills/
 ├── mattpocock/   # 26 skills from mattpocock/skills, in its engineering/ and productivity/ folders
 ├── pstack/       # blast-radius, correct, create-verification-skill, maintain-verification-skill, create-formal-verification-skill,
 │                 # maintain-formal-verification-skill, reflect, statechart, unslop (cursor/plugins), ketchup (backnotprop/pstack)
+├── antfu/        # antfu-simplify, antfu-upgrade-deps
 ├── context7/     # find-docs
 ├── ponytail/     # ponytail-review
 ├── comfy-cli/    # comfy, comfy-custom-nodes, comfy-debug, comfy-director, comfy-relay
@@ -31,7 +32,7 @@ skills/
 
 ### Synced from upstream
 
-Each synced skill carries its upstream `LICENSE.md` and a `SOURCE.md` with the repository, path and pinned commit. The [Himalaya skill](skills/hermes-agent/himalaya) comes from NousResearch/hermes-agent (MIT) and requires the `himalaya` CLI. The ComfyUI skills come from comfy-cli (GPL-3.0) and should match the installed CLI (`comfy --version`). The pstack `statechart` skill runs a TypeScript command with Node.js 22.18+, Bun 1.1.5+ or Deno 2+, and installs Java and the TLA+ checker (TLC) through [mise](https://mise.jdx.dev) on its first run.
+Each synced skill carries its upstream `LICENSE.md` and a `SOURCE.md` with the repository, path and pinned commit. The [Himalaya skill](skills/hermes-agent/himalaya) comes from NousResearch/hermes-agent (MIT) and requires the `himalaya` CLI. The ComfyUI skills come from comfy-cli (GPL-3.0) and should match the installed CLI (`comfy --version`). The antfu skills come from antfu/skills (MIT); `antfu-upgrade-deps` hands the pull request to `create-pr`. The pstack `statechart` skill runs a TypeScript command with Node.js 22.18+, Bun 1.1.5+ or Deno 2+, and installs Java and the TLA+ checker (TLC) through [mise](https://mise.jdx.dev) on its first run.
 
 ## Install
 
