@@ -60,21 +60,15 @@ for (const [key, source] of Object.entries(sources)) {
     const skillFile = join(to, 'SKILL.md')
     if (source.prefix)
       writeFileSync(skillFile, readFileSync(skillFile, 'utf8').replace(/^(---\r?\n[\s\S]*?^name:\s*)["']?[^"'\r\n]+?["']?(\s*)$/m, `$1${installedName}$2`))
-    for (const [find, replacement] of source.replace?.[name] ?? []) {
-      const content = readFileSync(skillFile, 'utf8')
-      if (!content.includes(find))
-        throw new Error(`${key}/${name}: replacement \`${find}\` no longer matches; update or drop it in meta.ts`)
-      writeFileSync(skillFile, content.replaceAll(find, replacement))
-    }
     // CREDITS.md keeps upstream names, which are its attribution
     const markdown = readdirSync(to, { recursive: true, encoding: 'utf8' })
       .filter(file => file.endsWith('.md') && basename(file) !== 'CREDITS.md')
       .map(file => join(to, file))
-    for (const [find, replacement] of source.renameMentions?.[name] ?? []) {
-      const mentioning = markdown.filter(file => readFileSync(file, 'utf8').includes(find))
-      if (mentioning.length === 0)
-        throw new Error(`${key}/${name}: mention \`${find}\` no longer matches; update or drop it in meta.ts`)
-      for (const file of mentioning)
+    for (const [find, replacement] of source.replace?.[name] ?? []) {
+      const matching = markdown.filter(file => readFileSync(file, 'utf8').includes(find))
+      if (matching.length === 0)
+        throw new Error(`${key}/${name}: replacement \`${find}\` no longer matches; update or drop it in meta.ts`)
+      for (const file of matching)
         writeFileSync(file, readFileSync(file, 'utf8').replaceAll(find, replacement))
     }
     cpSync(license, join(to, 'LICENSE.md'))

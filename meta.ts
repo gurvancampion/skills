@@ -14,10 +14,8 @@ export interface Source {
   skills: Record<string, string>
   /** Prepended to each skill's folder and `name:`, e.g. to avoid clashing with another catalog's install */
   prefix?: string
-  /** Literal replacements applied to a synced skill's SKILL.md, by upstream skill name */
+  /** Literal replacements applied to every Markdown file of a synced skill except CREDITS.md, by upstream skill name */
   replace?: Record<string, [from: string, to: string][]>
-  /** Skill names rewritten in every Markdown file of a synced skill except CREDITS.md, by upstream skill name */
-  renameMentions?: Record<string, [from: string, to: string][]>
 }
 
 export const sources: Record<string, Source> = {
@@ -125,7 +123,7 @@ export const sources: Record<string, Source> = {
       'skills/antfu-simplify': 'antfu-simplify',
       'skills/antfu-upgrade-deps': 'antfu-upgrade-deps',
     },
-    renameMentions: {
+    replace: {
       'antfu-upgrade-deps': [['`antfu-create-pr`', '`create-pr`']],
     },
   },
