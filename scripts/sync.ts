@@ -66,6 +66,17 @@ for (const [key, source] of Object.entries(sources)) {
         throw new Error(`${key}/${name}: replacement \`${find}\` no longer matches; update or drop it in meta.ts`)
       writeFileSync(skillFile, content.replaceAll(find, replacement))
     }
+    // CREDITS.md keeps upstream names, which are its attribution
+    const markdown = readdirSync(to, { recursive: true, encoding: 'utf8' })
+      .filter(file => file.endsWith('.md') && basename(file) !== 'CREDITS.md')
+      .map(file => join(to, file))
+    for (const [find, replacement] of source.renameMentions?.[name] ?? []) {
+      const mentioning = markdown.filter(file => readFileSync(file, 'utf8').includes(find))
+      if (mentioning.length === 0)
+        throw new Error(`${key}/${name}: mention \`${find}\` no longer matches; update or drop it in meta.ts`)
+      for (const file of mentioning)
+        writeFileSync(file, readFileSync(file, 'utf8').replaceAll(find, replacement))
+    }
     cpSync(license, join(to, 'LICENSE.md'))
     const renamed = source.prefix ? `- Upstream name: \`${name}\`\n` : ''
     writeFileSync(join(to, 'SOURCE.md'), `# Source\n\n- Repository: ${source.repository}\n- Path: \`${path}\`\n${renamed}- Commit: \`${commit}\`\n`)
