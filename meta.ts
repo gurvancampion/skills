@@ -115,6 +115,18 @@ export const sources: Record<string, Source> = {
       'skills/email/himalaya': 'himalaya',
     },
   },
+  'antfu': {
+    repository: 'https://github.com/antfu/skills',
+    target: 'antfu',
+    license: 'LICENSE.md',
+    skills: {
+      'skills/antfu-simplify': 'antfu-simplify',
+      'skills/antfu-upgrade-deps': 'antfu-upgrade-deps',
+    },
+    replace: {
+      'antfu-upgrade-deps': [['`antfu-create-pr`', '`create-pr`']],
+    },
+  },
 }
 
 /** Hand-written origin folders under `skills/`. Sync never writes into them. */
