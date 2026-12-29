@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/NousResearch/hermes-agent
 - Path: `skills/email/himalaya`
-- Commit: `24acad4b60753164da78145c6f9384fdf3096e75`
+- Commit: `572e0ff0d9e29b3c32c543b599c3516c99f78899`

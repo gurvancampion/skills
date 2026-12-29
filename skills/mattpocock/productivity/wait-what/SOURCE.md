@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/mattpocock/skills
 - Path: `skills/productivity/wait-what`
-- Commit: `6634aff3416b6cd9cc6ac825ab68349096ff35eb`
+- Commit: `a4351dd7ce7ab86cc94a183efb05abaccbae2470`

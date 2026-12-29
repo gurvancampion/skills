@@ -2,4 +2,4 @@
 
 - Repository: https://github.com/Comfy-Org/comfy-cli
 - Path: `comfy_cli/skills/comfy`
-- Commit: `89027955d2c99d8d29aecb65f1e92c49f53e0e53`
+- Commit: `1935b41cc6841e9f911b5c9331c4fc131c693516`
