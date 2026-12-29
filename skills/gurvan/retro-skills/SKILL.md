@@ -2,7 +2,7 @@
 name: retro-skills
 description: Use when running a skill retro on this conversation or past agent transcripts to suggest skill edits, description fixes for missed triggers, or new skills, or when applying proposals from an earlier retro or skill audit report. Delivers a concise report, or applies changes locally or in a draft PR.
 metadata:
-  version: "2026.12.19"
+  version: "2026.12.29"
 ---
 
 # Retro skills
@@ -68,7 +68,7 @@ Read the current editable source of each target skill or proposed owner file in 
 | Recurring | It happened once and is unlikely to recur | Rejected, `one-off` |
 | Not covered | The target already says it clearly | Rejected, `already-covered` |
 | In scope | An existing target skill was neither used nor missed in the session | Rejected, `skill-not-used` |
-| Existing home first | A new skill or section is proposed while something already carries it: an existing skill, a third-party skill the catalog can sync, a project script or doc, a role prompt, or an open PR or unmerged branch | Rejected, `existing-home-first`, naming that home |
+| Existing home first | A new skill or section is proposed while something already carries it or is the natural home to extend (same artifact or workflow): an existing skill, a third-party skill the catalog can sync, a project script or doc, a role prompt, or an open PR or unmerged branch | Rejected, `existing-home-first`, naming that home (extend it instead of proposing `new skill:`) |
 | No conflict | It would override an exception or a safety ban the target states | Rejected, `conflicts`, unless reframed to fit |
 | Needs prose | A lint rule, script, type, test or metadata flag could enforce it | Backlog |
 
