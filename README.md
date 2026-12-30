@@ -28,7 +28,7 @@ skills/
 | [skill-authoring](skills/gurvan/skill-authoring) | Creates or fixes a skill: folder, frontmatter, description wording and body layout. |
 | [retro-skills](skills/gurvan/retro-skills) | Runs a skill retro on this conversation or past transcripts across harnesses (Claude Code, OpenCode, Paseo, Hermes, bots) to suggest skill edits or new skills, as a concise report or applied locally / in a draft PR. Unlike `reflect` (current chat only, never opens PRs) and `retro` (environment improvements), it reads sessions across tools and runs on a schedule. |
 | [journal](skills/gurvan/journal) | Manages an Obsidian vault named `Brain`. Needs Obsidian 1.12.7+ with its command line enabled under **Settings > General > Advanced**; aggregated task dashboards optionally use the Tasks plugin. |
-| [himalaya](skills/hermes-agent/himalaya) | Reads, searches, drafts and sends email with the `himalaya` CLI, version 2 or 3. Adapted from NousResearch/hermes-agent (MIT) and no longer synced. |
+| [himalaya](skills/hermes-agent/himalaya) | Reads, searches, drafts and sends email with the `himalaya` CLI, version 3. Adapted from NousResearch/hermes-agent (MIT) and no longer synced. |
 | [omarchy-windows-vm](skills/gurvan/omarchy-windows-vm) | Builds, runs and tests code on Windows from Linux through the Omarchy Windows VM. One-time setup in its `SETUP.md`. |
 
 ### Synced from upstream
