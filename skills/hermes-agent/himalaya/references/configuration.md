@@ -12,7 +12,7 @@ Or `brew install himalaya`, or `cargo install himalaya --locked`.
 
 ## Accounts
 
-The file is `~/.config/himalaya/config.toml`, the same for versions 2 and 3. One table for each account, and only one with `default = true`:
+The file is `~/.config/himalaya/config.toml`. One table for each account, and only one with `default = true`:
 
 ```toml
 [accounts.work]
@@ -31,8 +31,8 @@ smtp.sasl.plain.password.command = "pass show email/work"
 
 - `password.command` runs a command that prints the password, such as a password manager. The user stores the password there themselves. Never ask for it in the chat, and do not write it into the file.
 - For STARTTLS use `smtp://smtp.example.com:587` and add `smtp.starttls = true`.
-- An unknown key stops version 3 from starting. The error names the key and its line.
-- Version 1 settings (`backend.type`, `message.send.backend`, `folder.aliases`) are not valid any more.
+- An unknown key stops Himalaya from starting. The error names the key and its line.
+- Version 1 settings (`backend.type`, `message.send.backend`, `folder.aliases`) are refused. A version 2 file mostly works: see [MIGRATION.md](https://github.com/pimalaya/himalaya/blob/master/MIGRATION.md).
 
 Check it with `himalaya account check -a work`, then `himalaya envelope list -a work -s 3`.
 

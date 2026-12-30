@@ -6,7 +6,7 @@ license: MIT
 
 # Himalaya
 
-For Himalaya 2 and 3. They share every command below except the search query. Check with `himalaya --version`. Version 1 is different: upgrade it. If a command is refused, read `himalaya <command> --help` instead of guessing.
+For Himalaya 3. Check with `himalaya --version`, and upgrade an older one: versions 1 and 2 have other commands or another search syntax. If a command is refused, read `himalaya <command> --help` instead of guessing.
 
 Installing it, or adding an account: [references/configuration.md](references/configuration.md).
 
@@ -28,27 +28,24 @@ himalaya envelope list -a work -m sent -s 20 -p 2 --json
 - `-a <account>` picks the account, else the default one is used.
 - `-m <mailbox>` takes a name, an alias, or a role (`inbox`, `sent`, `drafts`, `trash`). Without it, the inbox is used.
 - An id belongs to one mailbox. Pass the `-m` and `-a` of the listing that printed it to every later command.
-- `--json` works on every command. Use it to parse. Its shape differs between versions 2 and 3, so look at one result first.
+- `--json` works on every command. Use it to parse. Look at one result first to see its shape.
 
 ## Search
 
-Put the options before the query: version 2 reads everything after it as query.
-
-| | Version 2 | Version 3 |
-| --- | --- | --- |
-| Sender and subject | `from alice and subject invoice` | `from:alice subject:invoice` |
-| Phrase | `subject "weekly report"` | `subject:"weekly report"` |
-| Unread | `not flag seen` | `is:unread` |
-| From 15 November on | `after 2026-11-14` | `date:2026-11-15..` |
-| Either | `from alice or from bob` | `from:alice or from:bob` |
-| Newest first | `… order by date desc` | `--sort newest-first` before the query |
-
 ```bash
-himalaya envelope search -a work -s 20 'from alice and after 2026-11-14 order by date desc'       # version 2
-himalaya envelope search -a work -s 20 --sort newest-first 'from:alice date:2026-11-15..'         # version 3
+himalaya envelope search -a work -s 20 --sort newest-first 'from:alice date:2026-11-15.. "weekly report"'
 ```
 
-Version 3 does not refuse a version 2 query: it searches for the word "from". An empty or odd result can mean the wrong syntax.
+| To find | Query |
+| --- | --- |
+| People | `from:alice`, `to:bob`, `cc:carol`, `with:eve` for any of them |
+| Subject or body | `subject:"weekly report"`, `body:invoice` |
+| Anywhere | `invoice`, `"weekly report"` |
+| State | `is:unread`, `is:read`, `is:flagged`, `is:answered`, `has:attachment` |
+| Date | `date:2026-11-14`, `date:2026-11`, `date:3d` for the last 3 days, `date:2026-11-01..2026-11-14` |
+| Combined | `a b` for both, `a or b`, `not a`, `( )` |
+
+Always write the colon. `from alice` is not refused: it searches for the words "from" and "alice".
 
 On Gmail, archived mail is only in `-m "[Gmail]/All Mail"`.
 
@@ -78,7 +75,7 @@ himalaya message reply 42 --body-file /tmp/reply.txt --save drafts
 himalaya message forward 42 --to carol@example.com --body "See below." --save drafts
 ```
 
-To send, use `--send` in place of `--save drafts`. To reply to everyone, version 3 has `--all`. In version 2, pass the others with `--cc`.
+To send, use `--send` in place of `--save drafts`. To reply to everyone, add `--all`.
 
 For HTML or anything else the flags cannot build, write the complete MIME message to a file:
 
