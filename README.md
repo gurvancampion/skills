@@ -28,11 +28,12 @@ skills/
 | [skill-authoring](skills/gurvan/skill-authoring) | Creates or fixes a skill: folder, frontmatter, description wording and body layout. |
 | [retro-skills](skills/gurvan/retro-skills) | Runs a skill retro on this conversation or past transcripts across harnesses (Claude Code, OpenCode, Paseo, Hermes, bots) to suggest skill edits or new skills, as a concise report or applied locally / in a draft PR. Unlike `reflect` (current chat only, never opens PRs) and `retro` (environment improvements), it reads sessions across tools and runs on a schedule. |
 | [journal](skills/gurvan/journal) | Manages an Obsidian vault named `Brain`. Needs Obsidian 1.12.7+ with its command line enabled under **Settings > General > Advanced**; aggregated task dashboards optionally use the Tasks plugin. |
+| [himalaya](skills/hermes-agent/himalaya) | Reads, searches, drafts and sends email with the `himalaya` CLI, version 2 or 3. Adapted from NousResearch/hermes-agent (MIT) and no longer synced. |
 | [omarchy-windows-vm](skills/gurvan/omarchy-windows-vm) | Builds, runs and tests code on Windows from Linux through the Omarchy Windows VM. One-time setup in its `SETUP.md`. |
 
 ### Synced from upstream
 
-Each synced skill carries its upstream `LICENSE.md` and a `SOURCE.md` with the repository, path and pinned commit. The [Himalaya skill](skills/hermes-agent/himalaya) comes from NousResearch/hermes-agent (MIT) and requires the `himalaya` CLI. The ComfyUI skills come from comfy-cli (GPL-3.0) and should match the installed CLI (`comfy --version`). The antfu skills come from antfu/skills (MIT); `antfu-upgrade-deps` hands the pull request to `create-pr`. The pstack `statechart` skill runs a TypeScript command with Node.js 22.18+, Bun 1.1.5+ or Deno 2+, and installs Java and the TLA+ checker (TLC) through [mise](https://mise.jdx.dev) on its first run.
+Each synced skill carries its upstream `LICENSE.md` and a `SOURCE.md` with the repository, path and pinned commit. The ComfyUI skills come from comfy-cli (GPL-3.0) and should match the installed CLI (`comfy --version`). The antfu skills come from antfu/skills (MIT); `antfu-upgrade-deps` hands the pull request to `create-pr`. The pstack `statechart` skill runs a TypeScript command with Node.js 22.18+, Bun 1.1.5+ or Deno 2+, and installs Java and the TLA+ checker (TLC) through [mise](https://mise.jdx.dev) on its first run.
 
 ## Install
 
